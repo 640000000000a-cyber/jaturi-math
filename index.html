@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>매스링</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="매스링">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fffdf8" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#26222b" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--pg:light-dark(#fffdf8,#26222b);--bg:light-dark(#fff,#26222b);--dot:light-dark(#ffe9c9,#383240);--ink:light-dark(#43302b,#fdf0ee);--mute:light-dark(#75605a,#cdb8b6);--soft:light-dark(#fff4e0,#3b3542);--line:light-dark(#e3cfca,#6b5660);--red:light-dark(#c4122f,#ff9aa8);--f:"Jua","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--pg) radial-gradient(var(--dot) 3px,transparent 3.5px) 0 0/26px 26px;color:var(--ink);font:17px/1.45 var(--f);font-synthesis:none;word-break:keep-all;overflow-x:clip;font-variant-numeric:tabular-nums}
+.pad{width:100%;max-width:1040px;margin-inline:auto;padding-left:max(clamp(14px,2.6vw,36px),env(safe-area-inset-left));padding-right:max(clamp(14px,2.6vw,36px),env(safe-area-inset-right))}
+h1,h2,h3,b{font-weight:400}h1,h2,h3{line-height:1.15;margin:0}h1{font-size:clamp(28px,3.4vw,40px)}h2{font-size:23px}h3{font-size:18px}p{margin:0}ul,ol{margin:0;padding:0;list-style:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid light-dark(#0a55d6,#8ab8ff);outline-offset:2px}
+input:not([type=checkbox]){width:100%;min-height:46px;border:2px solid var(--line);border-radius:16px;background:var(--bg);padding:8px 14px}
+.btn{min-height:46px;padding:8px 20px;border-radius:23px;background:#43302b;color:#fff}.btn.q{background:var(--bg);color:inherit;box-shadow:inset 0 0 0 2px var(--line)}.btn.go{background:#d63f70;color:#fff;font-size:19px;min-height:54px;border-radius:27px}.btn:disabled{opacity:.5;cursor:default}.w{width:100%}
+header{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:10px;display:flex;align-items:center;gap:4px 12px}header p{color:var(--mute);margin-inline-end:auto}
+#me{min-height:48px;max-width:9.500em;padding:2px 16px 2px 6px;border-radius:24px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink);display:flex;align-items:center;gap:6px}#me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#me .pet{width:38px;height:38px;flex:none}
+.pet{display:block;overflow:visible}
+.note{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--soft);border-radius:22px;padding:12px 16px;margin-bottom:12px}.note p{flex:1 1 220px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;order:1}nav button{min-height:48px;border-radius:18px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:7px}nav svg{width:24px;height:24px}nav [aria-current]{background:#43302b;color:#fff}
+nav .dt{position:relative}nav .dt::after{content:"";position:absolute;top:6px;right:calc(50% - 20px);width:11px;height:11px;border-radius:50%;background:#d63f70;box-shadow:0 0 0 2px var(--pg)}
+main{flex:1;padding-top:14px;padding-bottom:16px;color:#43302b;color-scheme:light;--line:#d9c4be;--bg:#fff;--ink:#43302b;--mute:#6a544e;--red:#a50f27;order:2}main[hidden]{display:none}main :focus-visible,#game :focus-visible{outline-color:#0a55d6}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.g>.a{grid-column:1/-1}
+section{padding:16px 18px 18px;border-radius:28px;background:#ffe680}.pk{background:#ffc9de}.mn{background:#bdf0cf}.sk{background:#b5e0ff}.lv{background:#dccfff}.or{background:#ffd3b0}
+section>*+*{margin-top:10px}.r{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}.sm{font-size:15.500px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}.hero>*{margin:0}.hero>button{width:124px;height:124px;border-radius:50%;background:#fff;padding:10px}.bar{height:16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 2px #43302b;overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:#ff8fb3;border-radius:8px;box-shadow:inset 0 0 0 2px #43302b}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:15px;grid-column:1/-1;margin-top:10px}.st{display:grid;place-items:center;aspect-ratio:1;max-width:46px;width:100%;margin:2px auto 0;border-radius:50%;background:#ffffffa6}.st svg{width:78%;height:78%}.st.t{box-shadow:0 0 0 2.500px #43302b}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:44px;padding:4px 15px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}.chips [aria-pressed=true]{background:#43302b;color:#fff;box-shadow:none}
+.fa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:15.500px;line-height:1.25}.fa li{background:#ffffffb3;border-radius:18px;padding:6px 4px 8px}.fa .pet{width:min(56px,100%);height:56px;margin:auto}.fa b{display:block;font-size:18px}
+.li{display:grid;gap:8px}.li>li{background:#fff;border-radius:20px;padding:10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center}.li .pet{width:46px;height:46px}.li b{font-size:19px}.li .sm{line-height:1.3}
+.no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#efe6e2;flex:none}.n1{background:#ffd23e}.n2{background:#d3d8e2}.n3{background:#f0b27a}.rk>li{grid-template-columns:auto auto 1fr auto}
+.cl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.cl button{min-height:44px;min-width:52px;padding:0 10px;border-radius:22px;box-shadow:inset 0 0 0 2px var(--line);display:inline-flex;align-items:center;justify-content:center}.cl [aria-pressed=true]{background:#ffe3ec;box-shadow:inset 0 0 0 2.500px #43302b}.cl svg{width:22px;height:22px}.cl span{display:inline-flex;gap:3px;align-items:center;font-size:15.500px;color:var(--mute)}
+.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.t3 div{background:#ffffffb3;border-radius:18px;padding:8px 4px}.t3 b{display:block;font-size:24px;line-height:1.2}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:14.500px}.cal .d{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative}.cal .d.t{box-shadow:0 0 0 2.500px #43302b}.cal .d svg{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px)}.mv{min-width:48px;min-height:44px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}.mv:disabled{opacity:.4}
+.ch{display:flex;align-items:flex-end;gap:5px;height:140px;border-bottom:2.500px solid #43302b}.ch div{flex:1;max-width:56px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13.500px;line-height:1.2}.ch i{display:block;background:#8a6bd6;border-radius:7px 7px 0 0;min-height:4px}
+.dn{display:grid;gap:6px}.dn button{width:100%;min-height:46px;display:grid;grid-template-columns:3.200em 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:4px 14px;text-align:start}.dn .m{height:12px;border-radius:6px;background:#efe6e2;overflow:hidden}.dn .m i{display:block;height:100%;border-radius:6px}
+.ce{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;margin-top:12px}.ce li{border-radius:14px;padding:6px 4px;text-align:center;line-height:1.25;color:#43302b;background:#efe6e2}.ce small{display:block;font-size:14px}.ce .c3{background:#ffb8bf}.ce .c2{background:#ffe08a}.ce .c1{background:#bdf0cf}
+.wr>li{grid-template-columns:1fr auto}.wr button{min-height:44px;padding:0 14px;border-radius:22px;box-shadow:inset 0 0 0 2px var(--line)}.wr b{font-size:21px}
+.dr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.dr button{background:#fff;border-radius:20px;padding:6px 4px 8px;box-shadow:inset 0 0 0 2px var(--line);line-height:1.2;font-size:15.500px;min-height:44px}.dr .pet{width:min(64px,90%);height:64px;margin:0 auto 2px}.dr [aria-pressed=true],.cs [aria-pressed=true]{box-shadow:inset 0 0 0 4px #43302b}.dr [aria-disabled=true]{opacity:.55;cursor:default}
+.cs{display:flex;flex-wrap:wrap;gap:8px}.cs button{width:50px;height:50px;border-radius:50%;box-shadow:inset 0 0 0 2px #43302b66}
+.big .pet{width:min(220px,60vw);height:min(220px,60vw);margin:0 auto}.big{text-align:center}
+.who{display:grid;gap:8px;margin-top:12px}.who button{width:100%;min-height:64px;border-radius:22px;padding:6px 16px 6px 10px;display:flex;align-items:center;gap:12px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);font-size:20px;text-align:start}.who button[aria-current]{box-shadow:inset 0 0 0 3px var(--ink)}.who .pet{width:52px;height:52px;flex:none}.who small{display:block;font-size:14.500px;color:var(--mute);overflow-wrap:anywhere}
+#gate{max-width:440px;margin:auto;width:100%;padding:12px 16px;order:2}#gate>.pet{width:150px;height:150px;margin:0 auto 8px}#gate h2,#gate>p{text-align:center;margin-bottom:8px}#gate>.btn{margin-top:10px}
+footer{color:var(--mute);font-size:15px;padding-block:4px 14px;order:3}.warn{color:var(--red)}
+#toast{position:fixed;inset:auto 14px calc(84px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100vw - 28px);background:#43302b;color:#fff;border-radius:26px;padding:12px 20px;z-index:9;box-shadow:0 0 0 2px #fff}#toast[hidden]{display:none}
+dialog{width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 40px);border:0;border-radius:28px;padding:22px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#43302b99}dialog label{display:block;margin-top:12px}dialog label.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:24px;height:24px;flex:none;accent-color:#d63f70}#dlg .btn{width:100%;margin-top:10px}dialog p{margin-top:8px;overflow-wrap:anywhere}dialog h3{margin:16px 0 8px}
+dialog .chips button{--line:light-dark(#d9c4be,#6b5660);background:var(--bg)}dialog .chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}dialog .chips small{display:block;font-size:14px;opacity:.85}#m9r button{flex:1 1 44%;text-align:start;border-radius:18px;padding:7px 14px}
+.tip{display:grid;gap:8px;margin-top:12px}.tip li{background:var(--soft);border-radius:16px;padding:10px 14px}.tip b{display:block;font-size:20px}
+/* 문제 푸는 화면 */
+#game{position:fixed;inset:0;z-index:5;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;background:#fffdf8 radial-gradient(#ffe9c9 3px,transparent 3.5px) 0 0/26px 26px;color:#43302b;color-scheme:light;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));--line:#d9c4be;--bg:#fff;--mute:#6a544e;user-select:none;-webkit-user-select:none}#game[hidden]{display:none}#game>*{width:100%;max-width:480px;margin-inline:auto}
+.gt{display:flex;align-items:center;justify-content:space-between;gap:10px}.gt>div{text-align:end;line-height:1.15}#gs{font-size:26px}#gc{display:block;min-height:1.2em}
+#gb{height:14px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 2px #43302b;overflow:hidden}#gb i{display:block;height:100%;background:#ffd23e}
+#gr{display:flex;gap:6px;margin-top:8px}#gr li{flex:1;background:#fff;border-radius:14px;padding:3px 4px;text-align:center;font-size:14.500px;line-height:1.25;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#gr .m{background:#ffe680}
+.gq{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}#gp .pet{width:clamp(64px,13dvh,120px);height:clamp(64px,13dvh,120px)}#gq{font-size:clamp(40px,12vw,58px);line-height:1.1;white-space:nowrap}#ga{min-width:180px;height:clamp(50px,8dvh,64px);border-radius:22px;background:#fff;box-shadow:inset 0 0 0 3px #43302b;display:grid;place-items:center;font-size:34px;padding:0 20px}#ga.x{background:#ffd9de}#ga.o{background:#d5f7df}#gf{min-height:1.5em;text-align:center;font-size:18px}
+#gk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#gk button{height:clamp(46px,8.600dvh,68px);border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2.500px #43302b;font-size:28px}#gk button:active{background:#ffe680}#gk .fn{background:#efe6e2;font-size:19px}
+#cd{position:fixed;inset:0;z-index:8;background:#43302bd9;color:#fff;display:grid;place-content:center;text-align:center;font-size:22px}#cd[hidden]{display:none}#cd b{font-size:130px;line-height:1.1}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.rs{text-align:center}.rs>.pet{width:130px;height:130px;margin:0 auto}.rs .t3{margin-top:12px}.rs .t3 div{background:var(--soft)}.new{background:#ffe680;color:#43302b;border-radius:20px;padding:12px;margin-top:12px!important}
+@media(min-width:641px){.dr{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+@media(max-width:820px){.g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--pg);padding:6px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));box-shadow:0 -2px 0 var(--line);max-width:none}nav button{flex-direction:column;gap:0;min-height:52px;font-size:14px;line-height:1.2}main{padding-top:4px}section{padding:14px 14px 16px;border-radius:24px}.hero>button{width:98px;height:98px;padding:7px}.hero{gap:4px 12px}header p{font-size:15px}.li>li{padding:10px 12px}.fa .pet{height:48px}}
+@media(prefers-reduced-motion:no-preference){.hop .pet{animation:hop .45s}#ga.x{animation:shk .3s}@keyframes hop{35%{transform:translateY(-14px) scale(1.06,.96)}}@keyframes shk{25%{transform:translateX(-7px)}60%{transform:translateX(7px)}}}
+</style>
+</head>
+<body>
+<header class="pad"><h1 id="ttl">매스링</h1><p id="day"></p><button id="me" data-me aria-haspopup="dialog"></button></header>
+<div class="pad" id="note" style="order:1"></div>
+<div id="gate" hidden></div>
+<nav class="pad" id="nav" aria-label="화면 고르기"></nav>
+<main class="pad" id="view"></main>
+<footer class="pad" id="sync" role="status"></footer>
+<div id="game" role="region" aria-label="문제 풀기" hidden><div class="gt"><button class="btn q" data-quit>그만하기</button><div><span id="gm"></span><br><span class="sm" id="gi"></span></div><div><span id="gs"></span><span class="sm" id="gc"></span></div></div>
+<div><div id="gb"><i></i></div><ul id="gr" hidden></ul></div>
+<div class="gq"><div id="gp"></div><div id="gq" aria-live="polite"></div><div id="ga" aria-label="내 답"></div><p id="gf" role="status"></p></div><div id="gk"></div></div>
+<div id="cd" role="status" hidden></div><canvas id="cf" aria-hidden="true" hidden></canvas>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg" aria-labelledby="dh"></dialog>
+<script>
+/* ---------- 할 일 목록: 할 일 앱과 시간 관리 앱의 메모가 함께 쓰는 부분 ----------
+   계정(가족)마다 따로 둔다. 기기에 먼저 저장하고(jaturi-todo-v1:<계정>), 로그인되어 있으면 서버와 맞춘다. 같은 항목은 나중에 고친 쪽이 남는다.
+   항목: n 글, k 끝냄, d 날짜, o 순서, f 끝낸 날, c 치움(목록에는 없고 통계에만 남음), x 지움, at 고친 시각, y 아직 서버에 안 올림. '_name' 항목은 계정 이름이다
+   아래 키는 공개용이다. 서버의 접근 규칙이 로그인한 본인의 목록만 내준다 */
+const TODO=(()=>{
+  const U='https://xjgkhrxdoixmqnzfphdu.supabase.co',K='sb_publishable__VzpPD2b6GAcS_HNT3kDEg_Wgc7ASi9';
+  const DB='jaturi-todo-v1:',AU='jaturi-todo-auth:',CUR='jaturi-todo-cur',LN='jaturi-todo-link',NM='_name',MAX=500,fs=[],hs=[],errs={};
+  let busy=null,again=false,tm=0,act=Date.now(),n=0,me='',runs=0;
+  const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},rm=k=>{try{localStorage.removeItem(k)}catch(e){}};
+  const load=u=>{const s=rd(DB+u);return s&&s.m&&typeof s.m==='object'?s:{s:0,m:{}}},au=u=>{const a=u?rd(AU+u):null;return a?.uid===u&&u?a:null};
+  const accts=()=>{let k=[];try{k=Object.keys(localStorage)}catch(e){}return k.filter(x=>x.startsWith(AU)).map(x=>x.slice(AU.length)).filter(au).sort((a,b)=>(au(a).on||0)-(au(b).on||0))};
+  const norm=s=>String(s??'').normalize('NFC').replace(/\s+/g,' ').trim(),name=u=>norm(load(u).m[NM]?.n);
+  /* 이름이 같은 계정. 둘 이상이면 누구 것인지 모르므로 잇지 않는다 */
+  const named=s=>norm(s)?accts().filter(u=>load(u).s&&name(u)===norm(s)):[],byName=s=>{const l=named(s);return l.length===1?l[0]:''};
+  const cur=()=>{const l=accts(),c=rd(CUR);return l.includes(c)?c:l[0]||''};
+  const item=v=>({n:String(v?.n??'').trim().slice(0,200),k:v?.k?1:0,d:/^\d{4}-\d\d-\d\d$/.test(v?.d)?v.d:'',o:+v?.o||0,...(v?.k&&/^\d{4}-\d\d-\d\d$/.test(v?.f)?{f:v.f}:{}),...(v?.k&&v?.c?{c:1}:{})}),ymd=t=>{const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+  const list=(u=me)=>Object.entries(load(u).m).filter(([id,v])=>id!==NM&&!v.x&&!v.c&&v.n).map(([id,v])=>({id,n:v.n,k:v.k?1:0,d:v.d||'',o:v.o||0})).sort((a,b)=>a.o-b.o||(a.id<b.id?-1:1));
+  /* 통계용: 치운 것까지 모두. f는 끝낸 날(예전에 끝낸 것은 마지막으로 고친 날) */
+  const past=(u=me)=>Object.entries(load(u).m).filter(([id,v])=>id!==NM&&!v.x&&v.n).map(([id,v])=>({id,n:v.n,k:v.k?1:0,d:v.d||'',f:v.k?v.f||ymd(v.at):'',at:v.at||0})).sort((a,b)=>a.at-b.at);
+  const tell=()=>fs.forEach(f=>{try{f()}catch(e){console.error(e)}});
+  /* 고치기: f 안에서 put(id,{바꿀 값})을 부른다. 지울 때는 {x:1}, 되살릴 때는 {x:0}. 끝낸 것은 {x:1}이면 통계에 남기고 치우며, {x:2}라야 아주 지운다. 치운 것은 1000개, 400일까지 둔다 */
+  function edit(f,u=me){
+    const s=load(u);let hi=0,c=0;for(const k in s.m)hi=Math.max(hi,s.m[k].o||0);
+    f((id,p)=>{const o=s.m[id];hi=Math.max(hi+1,Date.now());const v={n:'',k:0,d:'',o:hi,...o,...p,at:Math.max(Date.now(),(o?.at||0)+1),y:1};
+      if('x' in p){v.c=p.x===1&&v.k?1:0;v.x=p.x&&!v.c?1:0}if(!v.k)v.c=0;v.f=!v.k?'':o?.k?o.f||ymd(o.at):ymd(Date.now());s.m[id]=v;c++});
+    Object.values(s.m).filter(v=>v.c&&!v.x).sort((a,b)=>b.at-a.at).forEach((v,i)=>{if(i>=1000||v.at<Date.now()-3456e7)Object.assign(v,{x:1,c:0,at:Math.max(Date.now(),v.at+1),y:1})});
+    if(!c)return true;const ok=wr(DB+u,s);kick(600);return ok}
+  const setName=(u,s)=>edit(p=>p(NM,{n:norm(s).slice(0,20),x:0}),u);
+  function kick(ms){clearTimeout(tm);tm=setTimeout(sync,ms)}
+  async function api(p,o={},t){
+    const r=await fetch(U+p,{...o,cache:'no-store',signal:AbortSignal.timeout(15000),headers:{apikey:K,...(t?{Authorization:'Bearer '+t}:{}),...(o.body?{'Content-Type':'application/json'}:{}),...o.headers}}),x=await r.text();
+    let j=null;try{j=x?JSON.parse(x):null}catch(e){}
+    if(!r.ok)throw Object.assign(Error(j?.msg||j?.message||'서버 응답 '+r.status),{st:r.status,code:String(j?.error_code||j?.code||'')});
+    return j}
+  const keep=(j,o)=>wr(AU+j.user.id,{uid:j.user.id,email:j.user.email||'',t:j.access_token,r:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000,on:o?.on||Date.now(),gc:o?.gc}),LOST=()=>Object.assign(Error(),{lost:1});
+  async function token(u,force){
+    const a=au(u);if(!a||a.lost)throw LOST();if(!force&&a.exp-6e4>Date.now())return a.t;
+    try{const j=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:a.r})});if(au(u)?.r!==a.r||j.user.id!==u)throw LOST();keep(j,a);return j.access_token}
+    catch(e){if([400,401,403,404].includes(e.st)){const b=au(u);if(b&&b.r!==a.r&&!b.lost)return b.t;if(b)wr(AU+u,{...b,lost:1});throw LOST()}throw e}}
+  async function call(u,p,o){try{return await api(p,o,await token(u))}catch(e){if(e.st!==401)throw e;return api(p,o,await token(u,1))}}
+  /* 두 창이 동시에 맞추지 않게 한다 */
+  async function lock(f){let ran=0;if(!navigator.locks)return f();try{return await navigator.locks.request('jaturi-todo',()=>{ran=1;return f()})}catch(e){if(ran)throw e;return f()}}
+  async function one(u){
+    if(!au(u)||au(u).lost)return;const T='/rest/v1/todos',rows=[];
+    for(;;){const r=await call(u,`${T}?select=id,data,deleted,updated_at&id=not.like.plan.*&order=id&limit=1000&offset=${rows.length}`);rows.push(...r);if(r.length<1000)break}
+    if(!au(u))return;
+    const s=load(u),old=JSON.stringify(s),seen=new Set();
+    for(const r of rows){if(!/^[\w-]{1,40}$/.test(r?.id))continue;seen.add(r.id);const o=s.m[r.id],at=+r.updated_at||0;if(!o||at>=o.at)s.m[r.id]={...item(r.data),x:r.deleted?1:0,at}}
+    for(const k in s.m)if(!seen.has(k)&&!s.m[k].y)delete s.m[k];
+    s.s=1;if(JSON.stringify(s)!==old){wr(DB+u,s);tell()}
+    const up=Object.entries(s.m).filter(([,v])=>v.y);
+    if(up.length){
+      await call(u,T+'?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(up.map(([id,v])=>({user_id:u,id,data:item(v),deleted:!!v.x,updated_at:v.at})))});
+      if(!au(u))return;const z=load(u);for(const [id,v] of up)if(z.m[id]?.at===v.at)delete z.m[id].y;wr(DB+u,z)}
+    /* 지운 지 90일이 넘은 흔적은 하루에 한 번 치운다 */
+    const d=Math.floor(Date.now()/864e5);if(au(u)?.gc!==d&&rows.some(r=>r.deleted&&+r.updated_at<Date.now()-7776e6)){await call(u,`${T}?deleted=eq.true&updated_at=lt.${Date.now()-7776e6}`,{method:'DELETE'});const c=au(u);if(c)wr(AU+u,{...c,gc:d})}}
+  /* 보고 있는 계정과 아직 못 올린 계정을 맞춘다. 가끔은 이름이 바뀌었는지 보려고 모든 계정을 맞춘다 */
+  async function once(){const all=runs++%4===0||!me;for(const u of accts())if(all||u===me||left(u)||!load(u).s)try{await one(u);errs[u]=''}catch(e){errs[u]=why(e)}
+    for(const h of hs)try{await h.go()}catch(e){console.error(e)}}
+  const why=e=>e.lost?'':e.st===429?'요청이 잠시 막혔습니다. 조금 뒤 다시 맞춥니다.':e.st===401||e.st===403?'서버가 접근을 거절했습니다.':e.st&&e.st<500?'서버가 요청을 받지 않았습니다. ('+(e.code||e.st)+')':navigator.onLine===false?'인터넷이 끊겨 있습니다. 연결되면 다시 맞춥니다.':'서버에 연결하지 못했습니다. 잠시 뒤 다시 맞춥니다.';
+  function sync(){
+    clearTimeout(tm);if(busy){again=true;return busy}
+    busy=(async()=>{try{do{again=false;await lock(once)}while(again)}catch(e){console.error(e)}finally{busy=null;tell()}})();return busy}
+  /* 로그인. adopt: 로그인하기 전에 이 기기에 적어 둔 것을 그 계정으로 옮긴다. 돌려주는 값: {m 알릴 말, uid} */
+  async function login(email,pw,adopt){
+    let j;try{j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:email.trim(),password:pw})})}
+    catch(e){return {m:e.code==='invalid_credentials'?'이메일이나 비밀번호가 맞지 않습니다.':e.code==='email_not_confirmed'?'이 계정은 이메일 확인이 끝나지 않았습니다. 받은 메일의 링크를 누르거나 Supabase에서 확인 처리해 주세요.':why(e)}}
+    const u=j?.user?.id;if(!u)return {m:'서버가 로그인을 받지 않았습니다.'};
+    const s=load(u),l=adopt?load(''):null;if(l)for(const k in l.m)if(!l.m[k].x)s.m[k]=l.m[k];
+    if(!wr(DB+u,s)||!keep(j,au(u)))return {m:'이 브라우저가 저장을 막고 있어 로그인할 수 없습니다.'};
+    if(l)rm(DB);await sync();return {m:'',uid:u,name:name(u)}}
+  const left=(u=me)=>Object.values(load(u).m).filter(v=>v.y).length;
+  /* 로그아웃하면 이 기기에서 그 계정의 목록만 비운다. 서버의 목록은 그대로다 */
+  function logout(u=me){const a=au(u);if(a&&!a.lost)api('/auth/v1/logout?scope=local',{method:'POST'},a.t).catch(()=>{});rm(AU+u);rm(DB+u);delete errs[u];if(me===u)me=cur();tell()}
+  const st=(u=me)=>{const a=au(u);return {in:!!a,lost:!!a?.lost,email:a?.email||'',ready:!!a&&!!load(u).s,name:a?name(u):'',err:errs[u]||'',left:left(u)}};
+  const use=u=>{if(u===me)return;me=u;if(u&&n)kick(50)},pick=u=>{wr(CUR,u);use(u)};
+  function start(f){
+    fs.push(f);if(n++)return;
+    addEventListener('storage',e=>{if(!e.key||e.key.startsWith('jaturi-todo-'))tell()});
+    addEventListener('online',()=>kick(300));addEventListener('focus',()=>kick(300));
+    document.addEventListener('visibilitychange',()=>{act=Date.now();document.hidden?(left()||hs.some(h=>h.dirty()))&&sync():kick(100)});
+    for(const t of ['pointerdown','keydown'])addEventListener(t,()=>{act=Date.now()},{passive:true,capture:true});
+    /* 보고 있을 때는 15초마다, 5분 넘게 손대지 않으면 2분마다 맞춘다 */
+    let i=0;setInterval(()=>{if(document.hidden||!accts().length)return;i++;if(Date.now()-act<3e5||i%8===0)sync()},15000);
+    kick(50)}
+  /* 두 앱을 오갈 때 보던 계정을 넘긴다. 15초 안에 열린 것만 받는다 */
+  const GO='jaturi-go',went=()=>{const g=rd(GO);rm(GO);return g&&Date.now()-g.t<15000&&accts().includes(g.u)?g.u:''},app=(k,f)=>location.protocol==='file:'?f:'../'+(/\/jaturi-/.test(location.pathname)?'jaturi-':'')+k+'/';
+  /* hook: 시간 관리 앱이 계획(id가 plan.으로 시작하는 줄)을 맞추는 자리 */
+  return {req:call,kick,why,hook:h=>hs.push(h),leave:u=>wr(GO,{u,t:Date.now()}),went,app,MAX,LN,norm,accts,name,named,byName,setName,cur,pick,use,list,past,edit,sync,login,logout,st,start,has:(id,u=me)=>!!load(u).m[id],ready:u=>st(u).ready}})();
+/* ---------- 가족 메시지: 부모가 보내고 아이가 받는다. 할 일 앱, 시간 관리 앱, 아빠 앱이 함께 쓴다 ----------
+   서버의 family(명단), cheers(메시지), progress(오늘 끝낸 공부 개수와 나무 레벨)를 쓴다. 누가 무엇을 볼 수 있는지는 서버의 접근 규칙이 정한다.
+   서버에 이 표가 없거나 명단에 없는 계정이면 조용히 쉰다. q는 아직 서버에 못 알린 읽음과 하트 */
+const FAM=(()=>{
+  const P='/rest/v1/',KEY='jaturi-fam:',off={},seen={},err={};let get=()=>'',op={},pend=null;
+  /* 편지 번호의 끝자리로 받을 곳을 나눈다: 수면 앱과 걱정고래의 유리병. 끝자리가 없으면 할 일 앱과 시간 관리 앱에 뜨는 메시지다 */
+  const TAG={sleep:'b0771e01',whale:'b0771e02'},place=x=>Object.keys(TAG).find(k=>String(x?.id).endsWith(TAG[k]))||'';
+  const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const rd=u=>{try{return (u&&JSON.parse(localStorage.getItem(KEY+u)))||{}}catch(e){return {}}},wr=(u,v)=>{try{localStorage.setItem(KEY+u,JSON.stringify(v))}catch(e){}};
+  const id=p=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;let h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');if(TAG[p])h=h.slice(0,24)+TAG[p];return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
+  const me=(u=get())=>u?rd(u).me||null:null,fam=(r,u=get())=>(rd(u).all||[]).filter(x=>x.role===r),nm=(i,u=get())=>rd(u).all?.find(x=>x.user_id===i)?.name||'가족';
+  const list=(u=get())=>{const s=rd(u);return (s.l||[]).map(x=>({...x,...s.q?.[x.id]}))},unread=(u=get())=>list(u).filter(x=>x.to_id===u&&!x.read_at&&!place(x)).reverse();
+  const kid=()=>me()?.role==='child';
+  function tell(){try{const e=document.getElementById('fam');if(e){const h=card();if(e.dataset.h!==h){const f=e.contains(document.activeElement);e.dataset.h=h;e.innerHTML=h;if(f)e.querySelector('button')?.focus({preventScroll:true})}}const l=document.getElementById('fml');if(l)l.innerHTML=rows();op.cb?.()}catch(e){console.error(e)}}
+  async function go(){
+    const u=get(),a=u?TODO.st(u):null;if(!a?.in||a.lost||off[u]>Date.now())return;const R=(p,o)=>TODO.req(u,P+p,o),live=()=>TODO.st(u).in;
+    try{
+      if(!rd(u).me||!(seen[u]>Date.now()-6e5)){const f=await R('family?select=user_id,name,role&order=seq,name');if(!live())return;const m=f.find(x=>x.user_id===u);seen[u]=Date.now();
+        if(!m){wr(u,{});off[u]=Date.now()+6e5;err[u]='none';return tell()}wr(u,{...rd(u),me:{name:m.name,role:m.role},all:f})}
+      for(const [i,v] of Object.entries(rd(u).q||{})){await R('cheers?id=eq.'+i,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(v)});if(!live())return;const z=rd(u);if(JSON.stringify(z.q?.[i])===JSON.stringify(v)){z.l=(z.l||[]).map(x=>x.id===i?{...x,...v}:x);delete z.q[i];wr(u,z)}}
+      const l=await R('cheers?select=id,from_id,to_id,body,made_at,read_at,heart&order=made_at.desc&limit=100');if(!live())return;wr(u,{...rd(u),l});
+      if(me(u)?.role==='parent'){const p=await R('progress?select=user_id,day,done,level,stage');if(!live())return;wr(u,{...rd(u),p})}
+      else if(op.pg){const d=op.pg(u),j=JSON.stringify(d);if(d&&j!==rd(u).pg){await R('progress?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:u,...d})});if(!live())return;wr(u,{...rd(u),pg:j})}}
+      err[u]=''}
+    catch(e){if(e.st===404){off[u]=Date.now()+6e5;err[u]='table'}else err[u]=e.lost?'':TODO.why(e)}
+    tell()}
+  function mark(i,v){const u=get(),x=list(u).find(x=>x.id===i);if(!x)return tell();const z=rd(u);(z.q??={})[i]={read_at:x.read_at||new Date().toISOString(),heart:!!v};wr(u,z);tell();TODO.kick(100)}
+  /* 보내기. 답을 못 받아 다시 보낼 때는 같은 번호를 써서 두 번 가지 않게 한다 */
+  async function send(tos,body,p=''){
+    const u=get(),k=u+tos.join()+p+'|'+body;if(pend?.k!==k)pend={k,ids:tos.map(()=>id(p))};const r=tos.map((t,i)=>({id:pend.ids[i],from_id:u,to_id:t,body}));
+    try{await TODO.req(u,P+'cheers',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(r)})}catch(e){if(e.st!==409)return {m:e.lost?'로그인이 풀렸습니다. 다시 로그인해 주세요.':e.st===403||e.st===401?'서버가 받지 않았습니다. 가족 명단을 확인해 주세요.':TODO.why(e)}}
+    pend=null;const z=rd(u),at=new Date().toISOString();z.l=[...r.map(x=>({...x,made_at:at,read_at:null,heart:false})),...(z.l||[])];wr(u,z);tell();TODO.kick(400);return {m:'',ids:r.map(x=>x.id)}}
+  async function del(ids){const u=get();try{await TODO.req(u,P+'cheers?id=in.('+ids.join()+')',{method:'DELETE'})}catch(e){return e.lost?'로그인이 풀렸습니다. 다시 로그인해 주세요.':TODO.why(e)}const z=rd(u);z.l=(z.l||[]).filter(x=>!ids.includes(x.id));wr(u,z);tell();return ''}
+  const when=t=>{const d=new Date(t),g=Math.round((new Date().setHours(0,0,0,0)-new Date(d).setHours(0,0,0,0))/864e5);return (g===0?'오늘':g===1?'어제':(d.getMonth()+1)+'월 '+d.getDate()+'일')+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+  const HT='<svg class="fmt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.500a4.700 4.700 0 0 1 9.500-1.500 4.700 4.700 0 0 1 9.500 1.500c0 3.500-2.500 7-9.500 12Z" fill="#ff6f9c" stroke="#43302b" stroke-width="2" stroke-linejoin="round"/></svg>';
+  function card(){const l=kid()?unread():[],x=l[0];return x?`<div class="fmc"><p class="fmh"><b>${E(nm(x.from_id))}의 메시지</b> <small>${when(x.made_at)}${l.length>1?`, 새 메시지 ${l.length}개`:''}</small></p><p class="fmb">${E(x.body)}</p><div class="fma"><button class="btn" data-fam="heart|${x.id}">${HT}하트 보내기</button><button class="btn q" data-fam="ok|${x.id}">확인</button></div></div>`:''}
+  const rows=()=>list().filter(x=>x.to_id===get()&&!place(x)).map(x=>`<li><p class="fmb">${E(x.body)}</p><small>${E(nm(x.from_id))}, ${when(x.made_at)}</small><button class="btn q" data-fam="${x.heart?'no':'heart'}|${x.id}" aria-pressed="${!!x.heart}">${x.heart?HT+'보냄':'하트'}</button></li>`).join('')||'<li class="fm0">아직 받은 메시지가 없습니다.</li>';
+  const hist=()=>{const p=fam('parent').map(x=>x.name).join(', ')||'부모님';return `<h2 id="dh">받은 메시지</h2><p>${E(p)}에게는 오늘 끝낸 공부 개수와 나무 레벨, 메시지를 읽었는지만 보입니다. 일기, 메모, 계획 내용은 보이지 않습니다.</p><ul class="fml" id="fml">${rows()}</ul>`};
+  const btn=()=>kid()?'<button class="btn q" id="fmy" data-fmh>받은 메시지</button>':'';
+  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-fam],[data-fmh]');if(!b)return;if('fmh' in b.dataset)return op.open?.(hist());const [k,i]=b.dataset.fam.split('|'),was=!!b.closest('#fam');mark(i,k==='heart');if(was&&!unread().length)op.say?.((k==='heart'?'하트를 보냈습니다. ':'')+'받은 메시지는 '+op.at+'에서 다시 볼 수 있습니다.')});
+  /* o: {get 보고 있는 계정, cb 바뀌면 부를 것, pg 진도, open 창 열기, say 알림, at 지난 메시지가 있는 곳} */
+  function start(o){op=o;get=o.get;try{for(const k of Object.keys(localStorage))if(k.startsWith(KEY)&&!TODO.accts().includes(k.slice(KEY.length)))localStorage.removeItem(k)}catch(e){}
+    addEventListener('storage',e=>{if(e.key?.startsWith(KEY))tell()});TODO.hook({go,dirty:()=>Object.keys(rd(get()).q||{}).length>0});tell()}
+  return {start,place,tell,go,me,fam,nm,list,unread,send,del,mark,when,btn,HT,prog:(i,u=get())=>rd(u).p?.find(x=>x.user_id===i),err:(u=get())=>err[u]||'',retry:()=>{const u=get();off[u]=seen[u]=0;return TODO.sync()},forget:u=>{try{localStorage.removeItem(KEY+u)}catch(e){}}}})();
+/* ---------- 매스링: 저장과 연동, 캐릭터, 문제 ----------
+   로그인은 link.js의 TODO, 가족 명단은 family.js의 FAM을 함께 쓴다. 표는 매스링 설정.sql이 만든다.
+   계정마다 jaturi-math:<계정>에 둔다. 로그인하지 않은 연습은 jaturi-math:(빈 이름)에 두고 서버에 보내지 않는다 */
+const ymd=t=>{const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},today=()=>ymd(Date.now()),dayAdd=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),num=v=>Number.isFinite(+v)?+v:0;
+const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
+const canon=v=>Array.isArray(v)?'['+v.map(canon).join()+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join()+'}':JSON.stringify(v)??'null';
+
+const DB=(()=>{
+  const KEY='jaturi-math:',CK='jaturi-math-cur',GUEST='guest';let me='',D=null,off=0,err='',cb=()=>{},rooms=[];
+  const raw=u=>{try{return JSON.parse(localStorage.getItem(KEY+u))}catch(e){return null}};
+  /* me: 나만 보는 기록. xp와 m19는 기기마다 따로 세어 더하므로 두 기기에서 풀어도 줄지 않는다
+     cell['13x17']=[푼 횟수, 틀리는 정도 0~1, 걸린 초, 시각], wr[글]=오답, days[날짜]=판 수, best[방식]=최고 점수
+     sc 가족 점수, cl 응원, cd 가족 명함, q 아직 안 올린 점수, cq 안 올린 응원, dl 풀던 오늘의 챌린지 */
+  const blank=()=>({me:{xp:{},m19:{},days:{},cell:{},wr:{},best:{},look:{at:0},set:{at:0}},sc:{},cl:{},cd:{},q:[],cq:{},ls:'',lc:'',mv:0,y:0,cs:'',dl:null,dk:uuid().slice(0,6)});
+  const fix=d=>{const b=blank(),x={...b,...(d&&typeof d==='object'?d:{})};x.me={...b.me,...x.me};return x},load=u=>fix(raw(u));
+  const save=(u,d)=>{try{localStorage.setItem(KEY+u,JSON.stringify(d));return true}catch(e){return false}};
+  const mx=(a={},b={})=>{const o={...a};for(const k in b)o[k]=Math.max(num(o[k]),num(b[k]));return o},late=(a,b)=>num(b?.at)>num(a?.at)?b:a;
+  const byAt=(a={},b={},at)=>{const o={...a};for(const k in b)if(!o[k]||at(b[k])>at(o[k]))o[k]=b[k];return o};
+  function merge(a,b){const o={xp:mx(a.xp,b.xp),m19:mx(a.m19,b.m19),days:mx(a.days,b.days),best:mx(a.best,b.best),look:late(a.look,b.look),set:late(a.set,b.set),cell:byAt(a.cell,b.cell,x=>num(x[3])),wr:byAt(a.wr,b.wr,x=>num(x.at))};
+    /* 다시 맞힌 오답의 흔적은 60일, 남은 오답은 최근 80개까지 */
+    const old=Date.now()-5184e6,l=Object.entries(o.wr).sort((x,y)=>y[1].at-x[1].at);let n=0;for(const [k,v] of l)if(v.x?v.at<old:++n>80)delete o.wr[k];
+    const cut=dayAdd(today(),-1100);for(const k in o.days)if(k<cut)delete o.days[k];return o}
+  const edit=(f,u=me)=>{const d=u===me&&D?fix(raw(u)??D):load(u);f(d);const ok=save(u,d);if(u===me)D=d;return ok};
+  const sum=o=>Object.values(o||{}).reduce((a,b)=>a+num(b),0);
+  /* 레벨 n이 되려면 40*n*(n-1) */
+  const lvl=xp=>Math.max(1,Math.floor((1+Math.sqrt(1+xp/10))/2+1e-9)),need=n=>40*n*(n-1);
+  const streak=days=>{let d=today(),n=0;if(!days[d])d=dayAdd(d,-1);while(days[d]){n++;d=dayAdd(d,-1)}return n},lastDay=days=>Object.keys(days).filter(k=>days[k]).sort().pop()||null;
+  const pick=u=>{me=u;D=load(u);rooms=[];err='';off=0;TODO.use(u);cb()};
+  const stored=()=>{try{return localStorage.getItem(CK)||''}catch(e){return ''}},choose=u=>{try{localStorage.setItem(CK,u||GUEST)}catch(e){}pick(u)};
+  /* 이 기기에 로그인된 계정이 하나면 그 계정, 여럿이면 누구인지 묻는다(null) */
+  function who(){const l=TODO.accts(),c=stored();if(l.includes(c))return c;if(c===GUEST)return '';return l.length===1?l[0]:null}
+  const mine=(u=me)=>Object.values(D?.sc||{}).filter(s=>s.user_id===u);
+  const card=()=>{const m=D.me;return {look:look(me),xp:Math.round(sum(m.xp)),streak:streak(m.days),last:lastDay(m.days)}};
+  /* 꾸미지 않은 사람의 처음 모양은 명단 순서로 정한다 */
+  const FIRST=[{a:'bear',c:7,f:1,h:'none'},{a:'rabbit',c:1,f:0,h:'none'},{a:'penguin',c:5,f:0,h:'none'},{a:'cat',c:4,f:0,h:'none'}];
+  function look(u){const l=u===me?D?.me.look:D?.cd[u]?.look||(u&&TODO.accts().includes(u)?raw(u)?.me?.look:null);if(l?.a)return {a:l.a,c:l.c,f:l.f,h:l.h};const w=me||u,i=u?[...FAM.fam('parent',w),...FAM.fam('child',w)].findIndex(x=>x.user_id===u):-1;return FIRST[i<0?1:i%4]}
+  async function go(){
+    const u=me;if(!u||!D||off>Date.now())return;const s=TODO.st(u);if(!s.in||s.lost||!FAM.me(u))return;
+    const R=(p,o)=>TODO.req(u,'/rest/v1/'+p,o),live=()=>me===u&&TODO.st(u).in,post=(p,b,pr)=>R(p,{method:'POST',headers:{Prefer:pr+'return=minimal'},body:JSON.stringify(b)}),UP='resolution=merge-duplicates,';
+    try{
+      /* 내 기록: 서버에서 바뀌었을 때만 받는다 */
+      const [v]=await R('math_me?select=updated_at');if(!live())return;let push=!v||D.y;
+      if(v&&+v.updated_at!==D.mv){const [r]=await R('math_me?select=data,updated_at');if(!live())return;if(r){const had=canon(r.data);edit(d=>{d.me=merge(d.me,fix({me:r.data}).me);d.mv=+r.updated_at});push=canon(D.me)!==had}}
+      if(push){const at=Date.now(),snap=canon(D.me);await post('math_me?on_conflict=user_id',{user_id:u,data:D.me,updated_at:at},UP);if(!live())return;edit(d=>{d.mv=at;d.y=canon(d.me)===snap?0:1})}
+      const c=card(),cs=canon(c);if(cs!==D.cs){await post('math_card?on_conflict=user_id',{user_id:u,...c},UP);if(!live())return;edit(d=>{d.cs=cs})}
+      /* 점수: 하나씩 올린다. 409는 이미 올라갔거나 오늘의 챌린지를 다른 기기에서 먼저 푼 것이다 */
+      for(const x of [...D.q]){let dup=false;try{await post('math_scores',x,'')}catch(e){if(e.st!==409)throw e;dup=true}if(!live())return;edit(d=>{d.q=d.q.filter(y=>y.id!==x.id);if(dup)delete d.sc[x.id]});if(dup)edit(d=>{d.ls=''})}
+      for(const [i,k] of Object.entries(D.cq)){try{await post('math_claps?on_conflict=score_id,user_id',{score_id:i,user_id:u,k},UP)}catch(e){if(![403,409].includes(e.st))throw e}if(!live())return;edit(d=>{if(d.cq[i]===k)delete d.cq[i]})}
+      const from=t=>encodeURIComponent(new Date(t?new Date(t)-6e4:Date.now()-3456e6).toISOString());
+      const [sc,cl,cd,rm]=await Promise.all([R(`math_scores?select=id,user_id,mode,score,ok,err,secs,best,info,day,made_at&made_at=gte.${from(D.ls)}&order=made_at.desc&limit=1000`),R(`math_claps?select=score_id,user_id,k,at&at=gte.${from(D.lc)}&order=at.desc&limit=1000`),R('math_card?select=user_id,look,xp,streak,last'),R(`math_rooms?select=id,host,mode,lv,op&start_at=is.null&made_at=gte.${encodeURIComponent(new Date(Date.now()-36e5).toISOString())}&order=made_at.desc&limit=5`)]);
+      if(!live())return;rooms=rm;
+      edit(d=>{for(const x of sc)d.sc[x.id]={...x,secs:+x.secs};if(sc[0])d.ls=sc[0].made_at;for(const x of cl)(d.cl[x.score_id]??={})[x.user_id]=x.k;if(cl[0])d.lc=cl[0].at;d.cd=Object.fromEntries(cd.map(x=>[x.user_id,x]));
+        const cut=dayAdd(today(),-40);for(const k in d.sc)if(d.sc[k].day<cut)delete d.sc[k];for(const k in d.cl)if(!d.sc[k])delete d.cl[k];
+        /* 다른 기기에서 오늘의 챌린지를 이미 풀었으면 풀던 것은 버린다 */
+        if(d.dl&&Object.values(d.sc).some(x=>x.user_id===u&&x.mode==='daily'&&x.day===d.dl.day))d.dl=null});
+      err=''}
+    catch(e){if(e.st===404){off=Date.now()+6e5;err='table'}else err=e.lost?'':TODO.why(e)}
+    cb()}
+  function clap(i,k){edit(d=>{const c=d.cl[i]??={};c[me]=c[me]===k?0:k;d.cq[i]=c[me]});cb();TODO.kick(300)}
+  /* 한 판을 마쳤을 때. r: {mode 올릴 방식 또는 '', score, ok, err, secs, best, info, day, xp, m19, stamp} */
+  function record(r){const id=uuid();edit(d=>{const m=d.me;m.xp[d.dk]=num(m.xp[d.dk])+r.xp;if(r.m19)m.m19[d.dk]=num(m.m19[d.dk])+r.m19;if(r.stamp)m.days[today()]=num(m.days[today()])+1;
+      if(r.mode){const x={id,user_id:me,mode:r.mode,score:r.score,ok:r.ok,err:r.err,secs:Math.round(r.secs*10)/10,best:r.best,info:r.info,day:r.day};m.best[r.mode]=Math.max(num(m.best[r.mode]),r.score);d.sc[id]={...x,made_at:new Date().toISOString()};if(me)d.q.push(x)}
+      if(r.daily)d.dl=null;d.y=1});TODO.kick(200);return id}
+  const mut=f=>{edit(d=>{f(d.me,d);d.y=1});TODO.kick(1500)};
+  /* 로그인하기 전에 연습한 기록을 계정에 더한다 */
+  const guest=()=>sum(load('').me.xp)>0,adopt=u=>{const g=load('');g.me.look={at:0};g.me.set={at:0};edit(d=>{d.me=merge(d.me,g.me);d.y=1},u);try{localStorage.removeItem(KEY)}catch(e){}};
+  const unsent=()=>!!(me&&D&&(D.y||D.q.length));
+  function out(){const u=me;TODO.logout(u);FAM.forget(u);try{localStorage.removeItem(KEY+u);localStorage.removeItem(CK)}catch(e){}D=null;me='';const w=who();pick(w||'')}
+  const sent=x=>!D.q.some(q=>q.id===x);
+  function start(f){cb=f;const w=who();me=w||'';D=load(me);TODO.use(me);addEventListener('storage',e=>{if(e.key===KEY+me&&e.newValue)D=load(me);if(e.key?.startsWith(KEY))cb()});TODO.hook({go,dirty:unsent})}
+  return {get me(){return me},get d(){return D},get err(){return err},get rooms(){return rooms},start,who,choose,pick,edit,mut,record,clap,look,lvl,need,sum,streak,mine,guest,adopt,unsent,out,sent,merge,go,last:lastDay,retry:()=>{off=0;return FAM.retry()},drop:i=>{rooms=rooms.filter(r=>r.id!==i)}}})();
+
+/* ---------- 캐릭터: 동물 8, 색 9, 표정 5, 꾸미개(레벨이 오르면 늘어남) ---------- */
+const ANI=[['rabbit','토끼'],['bear','곰'],['cat','고양이'],['dog','강아지'],['penguin','펭귄'],['moon','달토끼'],['dragon','아기 용'],['unicorn','유니콘']];
+const COL=[['#ffffff','하양'],['#ffc9de','분홍'],['#ffe08a','노랑'],['#ffc7a0','살구'],['#b5efd0','연두'],['#a9d8fb','하늘'],['#d9ccff','보라'],['#d9a066','갈색'],['#d3cdda','회색']];
+const FACE=['동그란 눈','웃는 눈','윙크','반짝이는 눈','졸린 눈'];
+const HAT=[['none','없음',1],['bow','리본',1],['leaf','새싹',1],['flower','꽃',2],['glass','안경',3],['pin','별 머리핀',4],['scarf','목도리',5],['beret','베레모',6],['phones','헤드폰',8],['berry','딸기',10],['crown','왕관',12],['wizard','마법사 모자',15],['halo','천사 고리',20]];
+function pet(l,mood=''){
+  const S='stroke="#43302b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"',a=ANI.some(x=>x[0]===l?.a)?l.a:'rabbit',c=COL[l?.c]?.[0]||'#ffffff',h=HAT.some(x=>x[0]===l?.h)?l.h:'none',in1=c==='#ffc9de'?'#ff9dbb':'#ffb3cd';let back='',mid='',top='';
+  if(a==='rabbit')back=`<g fill="${c}" ${S}><ellipse cx="33" cy="24" rx="9" ry="20" transform="rotate(-9 33 24)"/><ellipse cx="67" cy="24" rx="9" ry="20" transform="rotate(9 67 24)"/></g><g fill="${in1}"><ellipse cx="33" cy="25" rx="4" ry="13" transform="rotate(-9 33 25)"/><ellipse cx="67" cy="25" rx="4" ry="13" transform="rotate(9 67 25)"/></g>`;
+  if(a==='moon'){back=`<g fill="${c}" ${S}><path d="M30 40C10 22 4 44 9 66c2 9 12 9 14 0 2-9 2-14 9-20Z"/><path d="M70 40C90 22 96 44 91 66c-2 9-12 9-14 0-2-9-2-14-9-20Z"/></g>`;top='<path d="M54 36a8 8 0 1 1-7-9 6.500 6.500 0 0 0 7 9Z" fill="#ffd84d" stroke="#43302b" stroke-width="2.200" stroke-linejoin="round"/>'}
+  if(a==='bear'){back=`<g fill="${c}" ${S}><circle cx="24" cy="36" r="11"/><circle cx="76" cy="36" r="11"/></g><g fill="#ffe3c2"><circle cx="24" cy="36" r="5"/><circle cx="76" cy="36" r="5"/></g>`;mid='<ellipse cx="50" cy="70" rx="14" ry="10" fill="#ffefd9"/>'}
+  if(a==='cat'){back=`<g fill="${c}" ${S}><path d="M20 52 22 21 45 36Z"/><path d="M80 52 78 21 55 36Z"/></g><g fill="${in1}"><path d="M26 41 27 30 36 36Z"/><path d="M74 41 73 30 64 36Z"/></g>`;mid=`<path d="M13 62h9M14 71l8-2M87 62h-9M86 71l-8-2" fill="none" ${S} style="stroke-width:2.200"/>`}
+  if(a==='dog'){mid='<ellipse cx="50" cy="70" rx="14" ry="10" fill="#fff8ef"/>';top=`<g fill="${c==='#ffffff'?'#d9a066':c}" ${S}><path d="M26 38C8 34 6 54 11 68c3 8 13 6 14-2Z"/><path d="M74 38c18-4 20 16 15 30-3 8-13 6-14-2Z"/></g>`}
+  if(a==='penguin'){mid='<path d="M22 66C20 48 30 41 38 41c6 0 10 4 12 7 2-3 6-7 12-7 8 0 18 7 16 25-2 13-14 21-28 21S24 79 22 66Z" fill="#fff"/>';back=`<path d="M50 32c-3-6-1-11 5-12-1 4 1 6 4 6-1 4-4 6-9 6Z" fill="${c}" ${S}/>`}
+  if(a==='dragon')back=`<g fill="#ffe08a" ${S}><path d="M33 38 30 18 45 32Z"/><path d="M67 38 70 18 55 32Z"/></g><g fill="${c}" ${S}><path d="M20 58C4 46 2 60 6 70c4 2 10 2 14 0Z"/><path d="M80 58c16-12 18 2 14 12-4 2-10 2-14 0Z"/></g>`,mid=`<g fill="#43302b"><circle cx="46" cy="66" r="1.500"/><circle cx="54" cy="66" r="1.500"/></g>`;
+  if(a==='unicorn'){back=`<g fill="${c}" ${S}><path d="M22 48 23 24 40 36Z"/><path d="M78 48 77 24 60 36Z"/></g>`;top=`<path d="M44 34 50 7 56 34Z" fill="#ffe08a" ${S}/><path d="M46.500 25 54 21M48 17l4.500-2" ${S} style="stroke-width:2"/><path d="M57 33c10-4 21 2 24 13-8 0-12-3-15-7-3 2-7 0-9-6Z" fill="#ff9dc4" ${S}/><path d="M43 33c-10-4-21 2-24 13 8 0 12-3 15-7 3 2 7 0 9-6Z" fill="#a9d8fb" ${S}/>`}
+  const f=mood==='ok'?1:mood==='err'?5:mood==='win'?3:l?.f||0,dot=x=>`<circle cx="${x}" cy="59" r="4.600" fill="#43302b"/><circle cx="${x-1.500}" cy="57.300" r="1.600" fill="#fff"/>`,arc=x=>`<path d="M${x-5} 60q5-6 10 0" fill="none" ${S}/>`,star=x=>`<path d="M${x} 51.500l2.300 4.900 5.300.7-3.900 3.700 1 5.300-4.700-2.600-4.700 2.600 1-5.300-3.900-3.700 5.300-.7Z" fill="#ffb400" stroke="#43302b" stroke-width="1.800" stroke-linejoin="round"/>`;
+  const eye=[dot(36)+dot(64),arc(36)+arc(64),dot(36)+arc(64),star(36)+star(64),`<path d="M31 59h10M59 59h10" fill="none" ${S}/>`,`${dot(36)}${dot(64)}<path d="M29 53l9-4M71 53l-9-4" fill="none" ${S} style="stroke-width:2.500"/>`][f]||dot(36)+dot(64);
+  const mouth=a==='penguin'?`<path d="M44 65q6-5 12 0-6 8-12 0Z" fill="#ff9f40" ${S} style="stroke-width:2.500"/>`:`${a==='bear'||a==='dog'?'<ellipse cx="50" cy="65.500" rx="4" ry="2.900" fill="#43302b"/>':''}${mood==='err'?`<path d="M45 75q5-4 10 0" fill="none" ${S} style="stroke-width:2.500"/>`:mood?`<path d="M44 69q6 10 12 0Z" fill="#ff6f9c" ${S} style="stroke-width:2.500"/>`:`<path d="M43.500 69q3.300 5 6.500 0 3.200 5 6.500 0" fill="none" ${S} style="stroke-width:2.500"/>`}`;
+  const hat={none:'',bow:`<g transform="translate(68 35) rotate(14)" fill="#ff6f9c" ${S}><path d="M0 0C-6-9-15-8-14 0s8 9 14 0C6-9 15-8 14 0s-8 9-14 0Z"/><circle r="3.600" fill="#ffb3cd"/></g>`,
+    leaf:`<path d="M50 34v-9" fill="none" ${S}/><path d="M50 26C46 14 35 14 32 17c2 8 10 12 18 9 8 3 16-1 18-9-3-3-14-3-18 9Z" fill="#8fe3a8" ${S}/>`,
+    flower:`<g transform="translate(70 38)" stroke="#43302b" stroke-width="2.200"><g fill="#fff"><circle cx="0" cy="-7" r="5"/><circle cx="6.700" cy="-2" r="5"/><circle cx="4" cy="5.700" r="5"/><circle cx="-4" cy="5.700" r="5"/><circle cx="-6.700" cy="-2" r="5"/></g><circle r="4.300" fill="#ffd84d"/></g>`,
+    glass:`<g fill="#ffffff55" ${S} style="stroke-width:2.600"><circle cx="36" cy="59" r="9.500"/><circle cx="64" cy="59" r="9.500"/><path d="M45.500 58q4.500-3 9 0" fill="none"/></g>`,
+    pin:`<path d="M70 27l3.300 6.900 7.500 1-5.500 5.200 1.400 7.500-6.700-3.700-6.700 3.700 1.400-7.500-5.500-5.200 7.500-1Z" fill="#ffd84d" ${S} style="stroke-width:2.500"/>`,
+    scarf:`<path d="M24 80c16 9 36 9 52 0l3 9c-18 9-40 9-58 0Z" fill="#ff6b5e" ${S}/><path d="M63 87l9 11 8-6-6-9Z" fill="#ff6b5e" ${S}/>`,
+    beret:`<path d="M24 38c2-15 18-20 32-17 14 2 23 10 21 19-16-6-36-7-53-2Z" fill="#e0527f" ${S}/><path d="M53 21l2-6" ${S}/>`,
+    phones:`<path d="M18 58C16 20 84 20 82 58" fill="none" stroke="#43302b" stroke-width="8"/><path d="M18 58C16 20 84 20 82 58" fill="none" stroke="#7fc4f5" stroke-width="3"/><g fill="#7fc4f5" ${S}><rect x="11" y="52" width="12" height="20" rx="6"/><rect x="77" y="52" width="12" height="20" rx="6"/></g>`,
+    berry:`<path d="M50 38C38 34 35 22 40 16c6-5 14-5 20 0 5 6 2 18-10 22Z" fill="#ff5a6e" ${S}/><path d="M39 17c4-5 7-3 11-8 4 5 7 3 11 8-5 3-8 1-11 4-3-3-6-1-11-4Z" fill="#6fcf8b" ${S} style="stroke-width:2.500"/><g fill="#ffe08a"><circle cx="45" cy="26" r="1.300"/><circle cx="55" cy="26" r="1.300"/><circle cx="50" cy="31" r="1.300"/></g>`,
+    crown:`<path d="M33 37 29 17l12 9 9-14 9 14 12-9-4 20c-11-3-23-3-34 0Z" fill="#ffd84d" ${S}/><g fill="#ff6f9c"><circle cx="50" cy="29" r="2.600"/><circle cx="40" cy="31" r="1.900"/><circle cx="60" cy="31" r="1.900"/></g>`,
+    wizard:`<path d="M34 34C40 24 44 10 58 3c-1 6 1 9 0 12 5 6 7 13 9 19Z" fill="#8a6bd6" ${S}/><path d="M20 38c14-9 46-9 60 0-14 6-46 6-60 0Z" fill="#8a6bd6" ${S}/><path d="M50 16l1.500 3 3.300.5-2.400 2.300.6 3.300-3-1.600-3 1.600.6-3.300-2.400-2.300 3.300-.5Z" fill="#ffd84d"/>`,
+    halo:`<ellipse cx="50" cy="13" rx="19" ry="6" fill="none" stroke="#43302b" stroke-width="8"/><ellipse cx="50" cy="13" rx="19" ry="6" fill="none" stroke="#ffd84d" stroke-width="3.500"/>`}[h];
+  return `<svg class="pet" viewBox="0 0 100 100" aria-hidden="true">${back}<ellipse cx="50" cy="61" rx="34" ry="29" fill="${c}" ${S}/>${mid}${a==='dog'?top:''}<g fill="#ff8fb3" opacity=".75"><ellipse cx="27" cy="69" rx="5.500" ry="3.600"/><ellipse cx="73" cy="69" rx="5.500" ry="3.600"/></g>${eye}${mouth}${a==='dog'?'':top}${hat}</svg>`}
+
+/* ---------- 문제 ---------- */
+function rngOf(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}let a=h>>>0;return()=>{a|=0;a=a+0x6d2b79f5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ri=(r,a,b)=>Math.floor(r()*(b-a+1))+a,mk=(a,op,b)=>({a,b,op,txt:`${a} ${{'+':'+','-':'−','*':'×','/':'÷'}[op]} ${b}`,ans:op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b});
+function basic(r,lv,op){
+  const o=op==='MIX'?'+-*/'[ri(r,0,3)]:op,i=lv-1;
+  if(o==='+'){const [x,y]=[[2,19],[12,85],[45,280],[120,890]][i],[z,w]=[[2,19],[11,75],[35,240],[110,780]][i];return mk(ri(r,x,y),o,ri(r,z,w))}
+  if(o==='-'){const [x,y]=[[8,25],[25,99],[80,340],[180,950]][i],a=ri(r,x,y),[z,w]=[[1,1],[11,2],[25,10],[80,15]][i];return mk(a,o,ri(r,z,a-w))}
+  if(o==='*'){const [x,y]=[[2,9],[11,19],[12,32],[14,48]][i],[z,w]=[[2,9],[3,9],[6,15],[12,36]][i];return mk(ri(r,x,y),o,ri(r,z,w))}
+  const [x,y]=[[2,9],[3,12],[6,18],[11,28]][i],[z,w]=[[2,9],[4,15],[6,22],[11,32]][i],b=ri(r,x,y);return mk(b*ri(r,z,w),'/',b)}
+const noRep=(f,mem=12,seen=[])=>()=>{let p;for(let i=0;i<30;i++){p=f();if(!seen.includes(p.txt))break}seen.push(p.txt);if(seen.length>mem)seen.shift();return p};
+/* 오늘의 챌린지: 날짜가 같으면 누구에게나 같은 15문제. 쉬운 것 5, 보통 6, 어려운 것 4 */
+const daily=d=>{const r=rngOf('MATHRING-'+d),out=[],seen=[];for(let i=0;i<15;i++){const lv=i<5?1:i<11?2:3;let p;do p=basic(r,lv,'MIX');while(seen.includes(p.txt));seen.push(p.txt);out.push({...p,w:lv})}return out};
+const ckey=(a,b)=>Math.min(a,b)+'x'+Math.max(a,b),is19=p=>p.op==='*'&&p.a>=2&&p.a<=19&&p.b>=2&&p.b<=19&&(p.a>=11||p.b>=11);
+const RNG={basic:['11~19 × 2~9','19단 다지기'],vedic:['11~19 × 11~19','인도식 곱셈'],all:['2~19 × 2~19','구구단부터 19단'],single:['한 단만','골라서 집중']};
+function pairs(range,dan){const o=[],add=(a1,a2,b1,b2)=>{for(let a=a1;a<=a2;a++)for(let b=b1;b<=b2;b++)o.push([a,b])};range==='basic'?add(11,19,2,9):range==='vedic'?add(11,19,11,19):range==='all'?add(2,19,2,19):add(dan,dan,2,19);return o}
+/* 약한 정도: 자주 틀릴수록, 느릴수록 크다 */
+const weak=c=>c?c[1]*4+clamp((c[2]-3)/3,0,2):.4;
+/* 약한 칸이 더 자주 나온다 */
+function gen19(range,dan){const l=pairs(range,dan);return noRep(()=>{const c=DB.d.me.cell,w=l.map(([a,b])=>1+weak(c[ckey(a,b)])*(is19({op:'*',a,b})?1:0));let x=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while((x-=w[i])>0&&i<l.length-1)i++;return mk(l[i][0],'*',l[i][1])},Math.min(12,l.length>>2))}
+const weakCells=()=>Object.entries(DB.d.me.cell).map(([k,c])=>({k,a:+k.split('x')[0],b:+k.split('x')[1],c,w:weak(c)})).filter(x=>x.w>=.7).sort((a,b)=>b.w-a.w);
+function danStat(){const c=DB.d.me.cell;return [11,12,13,14,15,16,17,18,19].map(d=>{let n=0,e=0,t=0,m=0;for(let x=2;x<=19;x++){const v=c[ckey(d,x)];if(v){m++;n+=v[0];e+=v[1];t+=v[2]}}return {d,n,m,e:m?e/m:0,t:m?t/m:0,w:m?weak([1,e/m,t/m]):-1}})}
+function tip(p){const L=x=>`<li>${x}</li>`,big=Math.max(p.a,p.b),sm=Math.min(p.a,p.b);
+  if(p.op==='*'&&sm>=11&&big<=19){const o=p.b-10,q=p.a-10,s=(p.a+o)*10;return `<ol class="tip">${L(`앞 수에 뒤 수의 일의 자리를 더해 10을 곱합니다. <b>(${p.a} + ${o}) × 10 = ${s}</b>`)}${L(`일의 자리끼리 곱합니다. <b>${q} × ${o} = ${q*o}</b>`)}${L(`두 수를 더합니다. <b>${s} + ${q*o} = ${p.ans}</b>`)}</ol>`}
+  if(p.op==='*'&&big>=11&&big%10){const t=big-big%10,o=big%10;return `<ol class="tip">${L(`큰 수를 십의 자리와 일의 자리로 나눕니다. <b>${big} = ${t} + ${o}</b>`)}${L(`<b>${t} × ${sm} = ${t*sm}</b>, <b>${o} × ${sm} = ${o*sm}</b>`)}${L(`두 수를 더합니다. <b>${t*sm} + ${o*sm} = ${p.ans}</b>`)}</ol>`}
+  if(p.op==='-'){const u=Math.ceil(p.b/10)*10,k=u-p.b;return k&&u<=p.a?`<ol class="tip">${L(`빼는 수를 ${u}으로 올려 뺍니다. <b>${p.a} − ${u} = ${p.a-u}</b>`)}${L(`${k}만큼 더 뺐으니 돌려줍니다. <b>${p.a-u} + ${k} = ${p.ans}</b>`)}</ol>`:`<p>십의 자리부터 차례로 빼 보세요.</p>`}
+  if(p.op==='+'){const u=Math.ceil(p.b/10)*10,k=u-p.b;return k?`<ol class="tip">${L(`더하는 수를 ${u}으로 올려 더합니다. <b>${p.a} + ${u} = ${p.a+u}</b>`)}${L(`${k}만큼 더 더했으니 뺍니다. <b>${p.a+u} − ${k} = ${p.ans}</b>`)}</ol>`:'<p>십의 자리부터 차례로 더해 보세요.</p>'}
+  return p.op==='/'?`<p>곱셈으로 바꾸어 생각합니다. <b>${p.b} × ${p.ans} = ${p.a}</b></p>`:'<p>천천히 한 번 더 떠올려 보세요.</p>'}
+const $=i=>document.getElementById(i),MD={daily:'오늘의 챌린지',m19:'19단 15문제',speed:'60초',sprint:'20문제',battle:'가족 대결'},LV=['','초급','중급','고급','마스터'],LD=['','한 자리 곱셈과 쉬운 덧셈, 뺄셈','두 자리 덧셈, 뺄셈과 곱셈','세 자리 셈과 두 자리 곱셈','큰 수 셈'],OP={MIX:'섞어서','+':'더하기','-':'빼기','*':'곱하기','/':'나누기'};
+const SV=(b,s='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${s}>${b}</svg>`;
+const TABS=[['home','놀기','<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z"/>'],['duel','대결','<path d="M13 2 5 14h6l-1 8 9-12h-6Z"/>'],['rank','순위','<path d="M7 4h10v6a5 5 0 0 1-10 0ZM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v4M8 20h8"/>'],['log','기록','<path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/>'],['deco','꾸미기','<path d="M12 12C8 5 3 6 4 12s6 5 8 0c2 5 7 6 8 0s-4-7-8 0Z"/>']];
+const K=[0,'<path d="M12 20C5 15 3 12 3 8.500a4.600 4.600 0 0 1 9-1.500 4.600 4.600 0 0 1 9 1.500C21 12 19 15 12 20Z" fill="#ff6f9c" stroke="#43302b"/>','<path d="m12 3 2.800 5.800 6.200.9-4.500 4.400 1.100 6.200L12 17.300l-5.600 3 1.100-6.200L3 9.700l6.200-.9Z" fill="#ffd23e" stroke="#43302b"/>','<path d="M12 21c-5 0-7-3-7-7 0-4 4-5 5-11 4 2 5 5 5 7 1-1 1-2 1-3 2 2 3 4 3 7 0 4-2 7-7 7Z" fill="#ff9f40" stroke="#43302b"/>'].map(x=>x&&SV(x)),KN=['','하트','별','불꽃'];
+const STAMP='<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#ff8fb3" stroke="#c23a66" stroke-width="2"><circle cx="20" cy="10" r="7"/><circle cx="30" cy="17" r="7"/><circle cx="26" cy="29" r="7"/><circle cx="14" cy="29" r="7"/><circle cx="10" cy="17" r="7"/></g><circle cx="20" cy="20" r="6" fill="#ffe680" stroke="#c23a66" stroke-width="2"/></svg>';
+let tab='home',rm='daily',per='week',cm='daily',mon='',bm='m19',G=null,B=null,tt=0,busy=false,last=null;
+const set=(e,h)=>{if(e.dataset.h===h)return;const f=e.contains(document.activeElement)&&document.activeElement.id;e.dataset.h=h;e.innerHTML=h;if(f)$(f)?.focus({preventScroll:true})};
+const fam=()=>[...FAM.fam('parent'),...FAM.fam('child')],meIn=()=>!!DB.me&&!!FAM.me(DB.me),nameOf=u=>FAM.me(u)?.name||TODO.name(u)||TODO.st(u).email.split('@')[0]||'계정',P=()=>DB.d.me;
+const opt=()=>({lv:2,op:'MIX',snd:1,r:'basic',dan:14,s:'15',...P().set}),setOpt=o=>DB.mut(m=>{m.set={...opt(),...o,at:Date.now()}}),xpNow=()=>DB.sum(P().xp),lv=()=>DB.lvl(xpNow());
+const n$=n=>Math.round(n).toLocaleString('ko-KR'),sec=s=>s>=3600?Math.floor(s/3600)+'시간':s>=60?`${Math.floor(s/60)}분 ${Math.round(s%60)}초`:(Math.round(s*10)/10)+'초';
+const myDaily=()=>DB.mine().find(s=>s.mode==='daily'&&s.day===today());
+/* 받침에 맞는 조사 */
+const ga=n=>n+('2459'.includes(String(n).at(-1))?'가':'이'),over=b=>!!b.room?.start&&b.seats.every(x=>x.d);
+const quiet=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- 화면 ---------- */
+function draw(){
+  const w=DB.who(),gate=w===null,u=DB.me,s=u?TODO.st(u):{},d=new Date(),er=u?FAM.err(u):'';
+  if(w!==null&&w!==u)return DB.pick(w);
+  $('day').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;
+  for(const i of ['nav','view'])$(i).hidden=gate;$('gate').hidden=!gate;$('me').hidden=gate;$('sync').hidden=gate;
+  if(gate){set($('note'),'');return set($('gate'),pet({a:'rabbit',c:1,f:1,h:'crown'})+(TODO.accts().length?'<h2>누가 풀까요?</h2>'+whoL()+'<button class="btn q w" data-lg>다른 계정으로 로그인</button>':'<h2>온 가족 암산 놀이</h2><p>가족 계정으로 로그인하면 기록이 저장되고 가족과 겨룰 수 있습니다.</p><button class="btn go w" data-lg>로그인</button>')+'<button class="btn q w" data-guest>로그인 없이 연습</button>')}
+  set($('me'),pet(DB.look(u))+`<span>${esc(u?nameOf(u):'로그인')}</span>`);
+  const card=(p,b)=>`<div class="note"><p>${p}</p>${b}</div>`,lg='<button class="btn" data-lg>로그인</button>',re='<button class="btn" data-re>다시 확인</button>',wait=DB.rooms.find(r=>r.host!==u);
+  set($('note'),!u?card('가족 계정으로 로그인하면 기록이 저장되고 가족과 겨룰 수 있습니다.',lg):s.lost?card('로그인이 풀렸습니다. 다시 로그인하면 그동안의 기록도 올라갑니다.',lg):er==='none'?card('이 계정은 가족 명단에 없어 연습만 할 수 있습니다.',re):er==='table'||DB.err==='table'?card('Supabase에서 매스링 설정을 아직 하지 않았습니다. 지금은 이 기기에만 저장됩니다.',re):wait&&(!B||over(B))?card(`${esc(FAM.nm(wait.host))}님이 대결방을 열었습니다. ${esc(roomT(wait))}`,`<button class="btn" data-join="${wait.id}">들어가기</button>`):'');
+  set($('nav'),TABS.map(([k,t,i])=>`<button id="n-${k}" data-tab="${k}"${tab===k?' aria-current="page"':''}${k==='duel'&&(wait||B&&!over(B))?' class="dt"':''}>${SV(i)}${t}</button>`).join(''));
+  $('sync').className='pad'+(DB.err&&DB.err!=='table'||er&&er!=='table'&&er!=='none'?' warn':'');$('sync').textContent=!u?'이 기기에만 저장됩니다.':DB.err==='table'||er==='table'||er==='none'?'':DB.err||er||(DB.unsent()?'계정에 저장하는 중입니다.':meIn()?'계정에 저장됨. 오답과 약한 단은 나에게만 보입니다.':'가족 명단을 확인하고 있습니다.');
+  set($('view'),{home,duel,rank,log,deco}[tab]())}
+const whoL=()=>`<div class="who">${TODO.accts().map(u=>`<button data-acc="${u}"${u===DB.me?' aria-current="true"':''}>${pet(DB.look(u))}<span>${esc(nameOf(u))}<small>${esc(TODO.st(u).email)}${TODO.st(u).lost?', 다시 로그인 필요':''}</small></span></button>`).join('')}</div>`;
+const chip=(k,v,on,t)=>`<button id="c-${k}-${esc(v)}" data-${k}="${esc(v)}" aria-pressed="${on}">${t}</button>`;
+function home(){
+  const x=xpNow(),l=lv(),a=DB.need(l),b=DB.need(l+1),sk=DB.streak(P().days),t=today(),o=opt(),my=myDaily(),dl=P()&&DB.d.dl?.day===t?DB.d.dl:null,wr=wrongs().length,wd=(new Date().getDay()+6)%7,m0=dayAdd(t,-wd),done=P().days[t];
+  const hi=sk>=2?`${sk}일째 이어 가는 중이에요.`:done?'오늘 도장을 찍었어요.':'한 판만 풀면 오늘 도장이 찍혀요.';
+  return `<div class="g"><section class="a hero"><button data-hop aria-label="캐릭터 쓰다듬기" id="hp">${pet(DB.look(DB.me))}</button><div><div class="r"><h2>레벨 ${l}</h2><span class="sm">다음까지 ${n$(b-x)}</span></div><div class="bar"><i style="width:${Math.max(5,(x-a)/(b-a)*100)}%"></i></div><p>${hi}</p></div>
+  <div class="wk">${[...'월화수목금토일'].map((c,i)=>{const d=dayAdd(m0,i),y=P().days[d];return `<div>${c}<span class="st${d===t?' t':''}"${y?` role="img" aria-label="${c}요일 도장"`:''}>${y?STAMP:''}</span></div>`}).join('')}</div></section>
+  <section class="pk"><h2>오늘의 가족 챌린지</h2><p>온 가족이 똑같은 15문제를 풉니다. 순위에는 첫 도전만 오릅니다.</p>${meIn()?famDaily():''}${!DB.me?'<button class="btn go w" data-lg>로그인하고 도전</button>':my?`<button class="btn q w" data-play="dailyx">같은 문제 다시 연습</button>`:`<button class="btn go w" data-play="daily">${dl?`이어서 풀기 (${dl.i+1}번째)`:'도전하기'}</button>`}</section>
+  <section class="mn"><h2>19단</h2><p>약한 칸이 더 자주 나옵니다. 지금은 ${RNG[o.r][0].replace('한 단만',o.dan+'단만')}입니다.</p><button class="btn go w" data-m9>19단 풀기</button><button class="btn q w" data-play="weak"${weakCells().length?'':' disabled'}>${weakCells().length?`약한 칸 ${Math.min(12,weakCells().length)}개만 풀기`:'약한 칸이 아직 없습니다'}</button></section>
+  <section class="sk"><h2>오답 다시 풀기</h2><p>${wr?`다시 풀 문제가 ${wr}개 있습니다. 맞히면 목록에서 사라집니다.`:'틀린 문제가 없습니다. 틀리면 여기에 모입니다.'}</p><button class="btn go w" data-play="review"${wr?'':' disabled'}>다시 풀기</button></section>
+  <section class="lv"><h2>기본 연습</h2><div class="chips" role="group" aria-label="난이도">${[1,2,3,4].map(i=>chip('lv',i,o.lv===i,LV[i])).join('')}</div><p class="sm">${LD[o.lv]}</p><div class="chips" role="group" aria-label="셈">${Object.keys(OP).map(k=>chip('op',k,o.op===k,OP[k])).join('')}</div><div class="r"><button class="btn go" style="flex:1" data-play="speed">60초</button><button class="btn go" style="flex:1" data-play="sprint">20문제</button></div></section></div>`}
+function famDaily(){const t=today();return `<ul class="fa">${fam().map(f=>{const s=Object.values(DB.d.sc).find(x=>x.user_id===f.user_id&&x.mode==='daily'&&x.day===t);return `<li>${pet(DB.look(f.user_id),s?'ok':'')}${esc(f.name)}<b>${s?n$(s.score):'아직'}</b></li>`}).join('')}</ul>`}
+const wrongs=()=>Object.entries(P().wr).filter(([,v])=>!v.x).sort((a,b)=>b[1].at-a[1].at).map(([k,v])=>({...v,txt:k}));
+const roomT=r=>r.mode==='m19'?'19단 15문제':`${LV[r.lv]} ${OP[r.op]} ${r.mode==='sprint'?20:15}문제`;
+function duel(){
+  if(B)return roomV();const o=opt(),l=DB.rooms;
+  return `<div class="g"><section class="or"><h2>대결방 만들기</h2><p>방을 열면 가족의 매스링에 바로 알려 줍니다. 모두 같은 문제를 동시에 풉니다.</p><div class="chips" role="group" aria-label="대결 방식">${[['m19','19단 15문제'],['basic','15문제'],['sprint','20문제']].map(([k,t])=>chip('bm',k,bm===k,t)).join('')}</div>${bm==='m19'?'':`<div class="chips" role="group" aria-label="난이도">${[1,2,3,4].map(i=>chip('lv',i,o.lv===i,LV[i])).join('')}</div><div class="chips" role="group" aria-label="셈">${Object.keys(OP).map(k=>chip('op',k,o.op===k,OP[k])).join('')}</div>`}<button class="btn go w" id="mkr" data-mkroom${meIn()&&!busy?'':' disabled'}>방 만들기</button>${meIn()?'':'<p>가족 계정으로 로그인하면 대결할 수 있습니다.</p>'}</section>
+  <section class="sk"><h2>열려 있는 방</h2>${l.length?`<ul class="li">${l.map(r=>`<li>${pet(DB.look(r.host))}<div>${esc(FAM.nm(r.host))}의 방<p class="sm">${esc(roomT(r))}</p></div><button class="btn" data-join="${r.id}">들어가기</button></li>`).join('')}</ul>`:'<p>아직 열린 방이 없습니다. 먼저 만들어 보세요.</p>'}</section></div>`}
+function roomV(){const r=B.room,st=[...(B.seats||[])].sort((a,b)=>r?.start?b.s-a.s:0),host=r?.host===DB.me,end=r?.start&&st.every(x=>x.d);
+  return `<section class="or" style="max-width:560px;margin:auto"><h2>${!r?'방에 들어가는 중':end?'대결 결과':r.start?'대결 중':'가족을 기다리는 중'}</h2>${r?`<p>${esc(roomT(r))}</p>`:''}<ul class="li ${r?.start?'rk':''}">${st.map((x,i)=>`<li>${r.start?`<span class="no n${end?i+1:0}">${i+1}</span>`:''}${pet(DB.look(x.u),end?(i?'':'win'):'')}<div>${esc(FAM.nm(x.u))}<p class="sm">${x.d?`${x.ok}개 맞힘`:r.start?`${x.i}번째까지 풂`:x.u===r.host?'방을 만든 사람':'준비됨'}</p></div>${r.start?`<b>${n$(x.s)}</b>`:'<span></span>'}</li>`).join('')}</ul>
+  ${r&&!r.start?host?`<button class="btn go w" id="bgo" data-bgo${st.length>1?'':' disabled'}>${st.length>1?'시작하기':'한 명 더 들어오면 시작할 수 있습니다'}</button>`:'<p>방을 만든 사람이 시작하면 바로 문제가 나옵니다.</p>':''}${end&&host?'<button class="btn go w" data-again>같은 방식으로 한 판 더</button>':''}<button class="btn q w" data-bout>${r&&!r.start&&host?'방 닫기':'나가기'}</button></section>`}
+function rank(){
+  if(!meIn())return '<section class="pk"><h2>가족 순위</h2><p>가족 계정으로 로그인하면 순위가 보입니다.</p></section>';
+  const t=today(),wd=(new Date().getDay()+6)%7,from=rm==='daily'?t:per==='week'?dayAdd(t,-wd):t.slice(0,8)+'01',l=Object.values(DB.d.sc).filter(s=>s.mode===rm&&s.day>=from&&s.day<=t),top=fam().map(f=>({f,s:l.filter(s=>s.user_id===f.user_id).sort((a,b)=>b.score-a.score||a.secs-b.secs)[0]})).sort((a,b)=>(b.s?.score??-1)-(a.s?.score??-1)||(a.s?.secs||0)-(b.s?.secs||0));
+  const feed=Object.values(DB.d.sc).sort((a,b)=>a.made_at<b.made_at?1:-1).slice(0,8);
+  return `<div class="g"><section><h2>가족 순위</h2><div class="chips" role="group" aria-label="방식">${['daily','m19','speed','sprint'].map(k=>chip('rm',k,rm===k,MD[k])).join('')}</div>${rm==='daily'?'':`<div class="chips" role="group" aria-label="기간">${chip('per','week',per==='week','이번 주')}${chip('per','month',per==='month','이번 달')}</div>`}<ul class="li rk">${top.map(({f,s},i)=>`<li><span class="no ${s?'n'+(i+1):''}">${s?i+1:''}</span>${pet(DB.look(f.user_id),s&&!i?'win':'')}<div>${esc(f.name)}<p class="sm">${s?`${s.info?esc(s.info)+', ':''}${s.ok}개 맞힘, ${sec(s.secs)}`:'아직 기록이 없습니다'}</p></div><b>${s?n$(s.score):''}</b></li>`).join('')}</ul></section>
+  <section class="pk"><h2>가족 소식</h2>${feed.length?`<ul class="li">${feed.map(s=>{const c=DB.d.cl[s.id]||{},own=s.user_id===DB.me,by=Object.entries(c).filter(([u,k])=>k&&u!==DB.me);return `<li>${pet(DB.look(s.user_id))}<div>${esc(FAM.nm(s.user_id))}<p class="sm">${MD[s.mode]}, ${FAM.when(s.made_at)}</p></div><b>${n$(s.score)}</b>${own&&!by.length?'':`<div class="cl">${own?'':[1,2,3].map(k=>`<button id="cl${k}${s.id}" data-clap="${s.id}|${k}" aria-pressed="${c[DB.me]===k}" aria-label="${KN[k]} 보내기">${K[k]}</button>`).join('')}${by.map(([u,k])=>`<span>${K[k]}${esc(FAM.nm(u))}</span>`).join('')}</div>`}</li>`}).join('')}</ul>`:'<p>아직 소식이 없습니다. 첫 기록을 남겨 보세요.</p>'}</section></div>`}
+function log(){
+  const m=P(),days=Object.values(m.days).filter(Boolean).length,sk=DB.streak(m.days),t=today(),M=mon||t.slice(0,7),[y,mm]=M.split('-').map(Number),f=(new Date(y,mm-1,1).getDay()+6)%7,n=new Date(y,mm,0).getDate();
+  const ms=['daily','m19','speed','sprint','battle'],h=DB.mine().filter(s=>s.mode===cm).sort((a,b)=>a.made_at<b.made_at?-1:1).slice(-8),mx=Math.max(1,...h.map(s=>s.score)),dn=danStat(),wk=dn.filter(x=>x.n>=5).sort((a,b)=>b.w-a.w)[0],wr=wrongs();
+  return `<div class="g"><section><h2>도장</h2><div class="t3"><div><b>${sk}</b>연속 일수</div><div><b>${days}</b>모은 도장</div><div><b>${n$(DB.sum(m.m19))}</b>맞힌 19단</div></div><div class="r"><button class="mv" id="mp" data-mon="${ymd(new Date(y,mm-2,1)).slice(0,7)}" aria-label="지난달">${SV('<path d="m14 6-6 6 6 6"/>',' width="22" style="vertical-align:middle"')}</button><h3>${y}년 ${mm}월</h3><button class="mv" id="mn" data-mon="${ymd(new Date(y,mm,1)).slice(0,7)}" aria-label="다음 달"${M>=t.slice(0,7)?' disabled':''}>${SV('<path d="m10 6 6 6-6 6"/>',' width="22" style="vertical-align:middle"')}</button></div>
+  <div class="cal">${[...'월화수목금토일'].map(c=>`<span>${c}</span>`).join('')}${'<span></span>'.repeat(f)}${Array.from({length:n},(_,i)=>{const d=M+'-'+String(i+1).padStart(2,'0'),v=m.days[d];return `<span class="d${d===t?' t':''}"${v?` role="img" aria-label="${i+1}일 도장, ${v}판"`:''}>${v?STAMP:i+1}</span>`}).join('')}</div></section>
+  <section class="mn"><h2>약한 단 찾기</h2><p>${wk&&wk.w>=.5?`지금은 ${wk.d}단이 가장 약합니다.`:wk?'눈에 띄게 약한 단이 없습니다.':'19단을 풀면 단마다 얼마나 익숙한지 보입니다.'} 단을 누르면 칸마다 볼 수 있습니다.</p><div class="dn">${dn.map(x=>{const g=x.m?clamp(1-x.w/3,.06,1):0;return `<button data-dan="${x.d}"><span>${x.d}단</span><span class="m"><i style="width:${g*100}%;background:${g<.55?'#ff6b78':g<.8?'#ffc02e':'#4fb873'}"></i></span><span class="sm">${x.m?`정답 ${Math.round((1-x.e)*100)}%, ${x.t.toFixed(1)}초`:'아직 없음'}</span></button>`}).join('')}</div></section>
+  <section class="lv"><h2>점수 흐름</h2><div class="chips" role="group" aria-label="방식">${ms.map(k=>chip('cm',k,cm===k,MD[k])).join('')}</div>${h.length?`<div class="ch">${h.map(s=>`<div>${n$(s.score)}<i style="height:${s.score/mx*78}%"></i></div>`).join('')}</div><p class="sm">최근 ${h.length}판입니다. 가장 높은 점수는 ${n$(m.best[cm]||mx)}점입니다.</p>`:'<p>이 방식으로 푼 기록이 아직 없습니다.</p>'}</section>
+  <section class="sk"><h2>오답 노트</h2>${wr.length?`<ul class="li wr">${wr.slice(0,20).map(w=>`<li><div><b>${esc(w.txt)} = ${w.ans}</b><p class="sm">내가 쓴 답 ${esc(w.u)}</p></div><button data-tip="${esc(w.txt)}">푸는 법</button></li>`).join('')}</ul>${wr.length>20?`<p class="sm">그 밖에 ${wr.length-20}개가 더 있습니다.</p>`:''}<button class="btn go w" data-play="review">다시 풀기</button>`:'<p>틀린 문제가 없습니다.</p>'}</section></div>`}
+function deco(){const l=DB.look(DB.me),v=lv(),nx=HAT.find(h=>h[2]>v);
+  return `<div class="g"><section class="big"><h2>내 캐릭터</h2>${pet(l,'')}<p>${nx?`레벨 ${ga(nx[2])} 되면 ${nx[1]}을(를) 쓸 수 있습니다.`.replace(/(\S+)을\(를\)/,(_,w)=>w+((w.charCodeAt(w.length-1)-44032)%28?'을':'를')):'꾸미개를 모두 모았습니다.'}</p></section><section class="sk"><h2>동물</h2><div class="dr">${ANI.map(([k,t])=>`<button id="d-a-${k}" data-lk="a|${k}" aria-pressed="${l.a===k}">${pet({...l,a:k,h:'none'})}${t}</button>`).join('')}</div></section>
+  <section class="mn"><h2>색</h2><div class="cs">${COL.map(([c,t],i)=>`<button id="d-c-${i}" data-lk="c|${i}" aria-pressed="${l.c===i}" aria-label="${t}" style="background:${c}"></button>`).join('')}</div><h2 style="margin-top:20px">표정</h2><div class="dr">${FACE.map((t,i)=>`<button id="d-f-${i}" data-lk="f|${i}" aria-pressed="${l.f===i}">${pet({...l,f:i,h:'none'})}${t}</button>`).join('')}</div></section>
+  <section class="lv"><h2>꾸미개</h2><div class="dr">${HAT.map(([k,t,n])=>`<button id="d-h-${k}" data-lk="h|${k}" aria-pressed="${l.h===k}"${n>v?' aria-disabled="true"':''}>${pet({...l,h:k})}${n>v?`레벨 ${n}`:t}</button>`).join('')}</div></section></div>`}
+
+/* ---------- 창 ---------- */
+const show=(h,x='닫기')=>{$('dlg').innerHTML=h+(x?`<button class="btn q" data-x>${x}</button>`:'');if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0},shut=()=>$('dlg').open&&$('dlg').close();
+function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4000)}
+function acc(){const u=DB.me,l=TODO.accts();if(!u&&!l.length)return logF();show(`<h2 id="dh">누가 풀까요?</h2>${whoL()}<button class="btn q" data-lg>다른 계정으로 로그인</button><button class="btn q" data-snd>${opt().snd?'소리 끄기':'소리 켜기'}</button>${u?`<button class="btn q" data-out>${esc(nameOf(u))} 로그아웃</button>`:''}`)}
+function logF(mail=''){show(`<h2 id="dh">가족 계정으로 로그인</h2><p>할 일 앱과 시간 관리 앱에서 쓰는 이메일과 비밀번호를 적으세요.</p><form id="lf"><label>이메일<input id="lm" type="email" required autocomplete="username" value="${esc(mail)}"></label><label>비밀번호<input id="lp" type="password" required autocomplete="current-password"></label>${DB.guest()?'<label class="ck"><input type="checkbox" id="la">로그인하지 않고 연습한 기록을 이 계정에 더하기</label>':''}<p id="le" class="warn" role="alert"></p><button class="btn" id="lb">로그인</button></form>`);$(mail?'lp':'lm').focus()}
+function m9(){const o=opt();show(`<h2 id="dh">19단</h2><h3>어디까지</h3><div class="chips" id="m9r">${Object.entries(RNG).map(([k,[a,b]])=>`<button data-r="${k}" aria-pressed="${o.r===k}">${a}<small>${b}</small></button>`).join('')}</div>${o.r==='single'?`<h3>몇 단</h3><div class="chips">${[11,12,13,14,15,16,17,18,19].map(d=>`<button data-dn="${d}" aria-pressed="${o.dan===d}">${d}</button>`).join('')}</div>`:''}<h3>얼마나</h3><div class="chips">${[['15','15문제'],['60','60초'],['free','끝없이']].map(([k,t])=>`<button data-s="${k}" aria-pressed="${o.s===k}">${t}</button>`).join('')}</div><p class="sm">가족 순위에는 15문제 방식만 오릅니다.</p><button class="btn go" data-play="m19">시작하기</button>`)}
+function danD(d){const c=P().cell;show(`<h2 id="dh">${d}단</h2><p>붉은 칸은 자주 틀리고, 노란 칸은 느립니다.</p><ul class="ce">${Array.from({length:18},(_,i)=>{const x=i+2,v=c[ckey(d,x)],k=!v?0:v[1]>=.3?3:v[2]>=6?2:1;return `<li class="c${k}">${d} × ${x}<small>${!v?'아직':k===3?'자주 틀림':v[2].toFixed(1)+'초'}</small></li>`}).join('')}</ul><button class="btn" data-dango="${d}">${d}단만 15문제</button>`)}
+
+/* ---------- 소리와 꽃가루 ---------- */
+let ac=null;function snd(k,c=0){if(!opt().snd)return;try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime,b=587*1.06**Math.min(c,8),N={tap:[[480,0,.045,.05]],ok:[[b,0,.2,.11],[b*1.25,.055,.2,.11]],err:[[200,0,.16,.12]],win:[523,659,784,1047].map((f,i)=>[f,i*.09,.35,.12])}[k];
+  for(const [f,s,l,g] of N){const o=ac.createOscillator(),a=ac.createGain();o.type=k==='err'?'triangle':'sine';o.frequency.value=f;a.gain.setValueAtTime(g,t+s);a.gain.exponentialRampToValueAtTime(.001,t+s+l);o.connect(a).connect(ac.destination);o.start(t+s);o.stop(t+s+l+.01)}}catch(e){}}
+function boom(){if(quiet())return;const c=$('cf'),x=c.getContext('2d');c.hidden=false;c.width=innerWidth;c.height=innerHeight;const p=Array.from({length:80},()=>({x:c.width/2+(Math.random()-.5)*140,y:c.height*.4,a:(Math.random()-.5)*12,b:-Math.random()*12-3,s:Math.random()*5+3,c:['#ff8fb3','#ffd23e','#7fc4f5','#8fe3a8','#b79cf0'][Math.random()*5|0]}));let n=0;(function f(){x.clearRect(0,0,c.width,c.height);for(const q of p){q.x+=q.a;q.y+=q.b;q.b+=.35;x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,q.s,0,7);x.fill()}if(++n<110)requestAnimationFrame(f);else c.hidden=true})()}
+
+/* ---------- 문제 풀기 ----------
+   G: k 방식, name, next 다음 문제, tg 문제 수(0이면 끝없이), lim 제한 초, mul 배수, mode 순위에 올릴 방식, info, rv 오답 모드, room 대결 */
+function play(k){
+  const o=opt(),bs=()=>basic(Math.random,o.lv,o.op),inf=`${LV[o.lv]}, ${OP[o.op]}`;let g;
+  if(k==='daily'){if(!DB.me||myDaily())return draw();const l=daily(today());g={name:MD.daily,next:i=>l[i],tg:15,mode:'daily',day:today()};const s=DB.d.dl;if(s?.day===g.day)Object.assign(g,s)}
+  else if(k==='dailyx'){const l=daily(today());g={name:'오늘의 챌린지 연습',next:i=>l[i],tg:15}}
+  else if(k==='speed')g={name:'60초',next:noRep(bs),tg:0,lim:60,mode:'speed',mul:o.lv,info:inf};
+  else if(k==='sprint')g={name:'20문제',next:noRep(bs),tg:20,mode:'sprint',mul:o.lv,info:inf};
+  else if(k==='m19'){const n=o.r==='single'?o.dan+'단':RNG[o.r][0];g={name:n,next:gen19(o.r,o.dan),tg:o.s==='15'?15:0,lim:o.s==='60'?60:0,mode:o.s==='15'?'m19':'',mul:o.r==='vedic'?2:1.5,info:n}}
+  else if(k==='weak'){const c=weakCells().slice(0,12);if(!c.length)return;let q=[];g={name:'약한 칸 연습',next:()=>{if(!q.length)q=[...c].sort(()=>Math.random()-.5);const x=q.pop();return Math.random()<.5?mk(x.a,'*',x.b):mk(x.b,'*',x.a)},tg:15,mul:1.5}}
+  else if(k==='review'){const l=wrongs().slice(0,15);if(!l.length)return;g={name:'오답 다시 풀기',rv:l.map(w=>mk(w.a,w.op,w.b)),tg:l.length};g.next=()=>g.rv[0]}
+  last=k;shut();run(g)}
+function run(g){
+  G={k:'',mul:1,lim:0,mode:'',info:'',day:today(),i:0,inp:'',sc:0,ok:0,er:0,st:0,bst:0,t0:Date.now(),ta:0,hold:0,m9:0,on:1,...g};G.look=DB.look(DB.me);$('game').hidden=false;document.body.style.overflow='hidden';$('gr').hidden=!G.room;$('gf').textContent='';
+  if(G.tg&&G.i>=G.tg)return finish();if(G.mode==='daily')keepDl();ask();G.iv=setInterval(hud,200)}
+const keepDl=()=>DB.edit(d=>{d.dl={day:G.day,i:G.i,sc:G.sc,ok:G.ok,er:G.er,st:G.st,bst:G.bst,t0:G.t0,m9:G.m9,end:G.end}});
+function ask(){G.p=G.next(G.i);G.inp='';G.hold=0;G.ta=Date.now();$('gq').textContent=G.p.txt;$('ga').className='';$('ga').textContent='';set($('gp'),pet(G.look));hud()}
+const mult=s=>s>=10?3:s>=6?2:s>=3?1.5:1,spent=()=>(Date.now()-G.t0)/1000;
+function hud(){if(!G?.on)return;const e=spent();$('gs').textContent=n$(G.sc);const m=mult(G.st);$('gc').textContent=G.st>1?`${G.st}번 연속${m>1?`, ${m}배`:''}`:'';
+  $('gm').textContent=G.rv?`남은 문제 ${G.rv.length}`:G.tg?`${Math.min(G.i+1,G.tg)} / ${G.tg}`:G.lim?`${Math.max(0,Math.ceil(G.lim-e))}초`:`${G.ok}개 맞힘`;$('gi').textContent=G.lim?`${G.ok}개 맞힘`:e<3600?`${Math.floor(e/60)}:${String(Math.floor(e%60)).padStart(2,'0')}`:sec(e);
+  $('gb').firstChild.style.width=(G.rv?1-G.rv.length/G.tg:G.tg?G.i/G.tg:G.lim?1-e/G.lim:1)*100+'%';if(G.lim&&e>=G.lim)finish()}
+function key(k){if(!G?.on||G.hold||$('dlg').open)return;const w=String(G.p.ans);if(k==='C')G.inp='';else if(k==='B')G.inp=G.inp.slice(0,-1);else if(G.inp.length<w.length)G.inp+=k;$('ga').textContent=G.inp;if(G.inp.length>=w.length)judge(G.inp===w);else snd('tap')}
+function judge(ok){
+  const g=G,p=g.p,t=clamp((Date.now()-g.ta)/1000,.3,30),u=g.inp;
+  if(is19(p)){if(ok)g.m9++;DB.edit(d=>{const k=ckey(p.a,p.b),c=d.me.cell[k];d.me.cell[k]=c?[c[0]+1,Math.round((c[1]*.65+(ok?0:.35))*100)/100,Math.round((c[2]*.6+t*.4)*10)/10,Date.now()]:[1,ok?0:.6,Math.round(t*10)/10,Date.now()];d.y=1})}
+  if(ok){g.ok++;g.st++;g.bst=Math.max(g.bst,g.st);const v=Math.round(100*(p.w||g.mul)*mult(g.st));g.sc+=v;snd('ok',g.st);if(g.rv){g.rv.shift();DB.edit(d=>{const w=d.me.wr[p.txt];if(w)Object.assign(w,{x:1,at:Date.now()});d.y=1})}}
+  else{g.er++;g.st=0;snd('err');if(g.rv)g.rv.push(g.rv.shift());DB.edit(d=>{d.me.wr[p.txt]={a:p.a,b:p.b,op:p.op,ans:p.ans,u,x:0,at:Date.now()};d.y=1})}
+  g.i++;const end=g.rv?!g.rv.length:g.tg&&g.i>=g.tg;if(end)g.end=spent();if(g.mode==='daily')keepDl();if(g.room)seat(end);
+  $('gf').textContent=ok?'정답입니다':`정답은 ${p.ans}입니다`;$('ga').className=ok?'o':'x';set($('gp'),pet(g.look,ok?'ok':'err'));$('gp').className=ok?'hop':'';void $('gp').offsetWidth;
+  /* 틀리면 정답을 볼 시간을 준다 */
+  g.hold=1;hud();setTimeout(()=>{if(G!==g||!g.on)return;end?finish():ask()},ok?170:1100)}
+/* 빨리 풀수록 더하는 점수. 맞힌 비율만큼만 주고, 반도 못 맞히면 없다 */
+const bonus=(g,s)=>{const r=g.ok/(g.tg||1);return g.tg&&!g.rv&&r>=.5?Math.round(Math.max(0,g.tg*5-s)*15*r):0};
+function finish(){
+  const g=G;if(!g?.on)return;g.on=0;clearInterval(g.iv);const s=g.end??Math.min(spent(),g.lim||1e6),n=g.ok+g.er,full=g.rv?!g.rv.length:g.tg?g.i>=g.tg:true;close0();
+  if(!n)return draw();if(full)g.sc+=bonus(g,s);
+  const l0=lv(),xp=Math.round((g.ok*10+g.bst*4+(full&&g.ok?25:0))*(g.m9>g.ok/2?1.5:1)),mode=full?g.mode:'';
+  DB.record({mode,score:g.sc,ok:g.ok,err:g.er,secs:s,best:g.bst,info:g.info,day:g.day,xp,m19:g.m9,stamp:full&&g.ok>0||g.ok>=5,daily:g.mode==='daily'});
+  const l1=lv(),nw=HAT.filter(h=>h[2]>l0&&h[2]<=l1);if(g.room)return endRoom(l1>l0,l1);
+  const w=n?Math.round(g.ok/n*100):0;show(`<div class="rs">${pet(DB.look(DB.me),w>=80?'win':w>=50?'ok':'')}<h2 id="dh">${esc(g.name)}</h2><p>${mode?`<b style="font-size:38px;line-height:1.2">${n$(g.sc)}점</b>`:g.rv?'오답을 모두 맞혔습니다.':'연습을 마쳤습니다.'}</p><div class="t3"><div><b>${g.ok}/${n}</b>맞힘</div><div><b>${(s/n).toFixed(1)}초</b>한 문제</div><div><b>${g.bst}</b>연속 정답</div></div><p>경험치를 ${xp}만큼 얻었습니다.</p>${l1>l0?`<p class="new">레벨 ${ga(l1)} 되었습니다.${nw.length?`<br>새 꾸미개: ${nw.map(x=>x[1]).join(', ')}`:''}</p>`:''}</div>${nw.length?`<button class="btn" data-wear="${nw.at(-1)[0]}">바로 달아 보기</button>`:''}${last==='daily'?'<button class="btn go" data-seerank>가족 순위 보기</button>':last==='review'?'':`<button class="btn go" data-play="${last}">한 판 더</button>`}`);snd('win');if(w>=80||l1>l0)boom();draw()}
+function close0(){$('game').hidden=true;document.body.style.overflow=''}
+function quit(){const g=G;if(!g)return;if(g.mode==='daily')return show('<h2 id="dh">잠시 나갈까요?</h2><p>푼 데까지 남아 있어 오늘 안에 이어서 풀 수 있습니다. 다만 시간은 계속 갑니다.</p><button class="btn" data-qy>나가기</button>','계속 풀기');if(g.room)return show('<h2 id="dh">대결을 그만할까요?</h2><p>지금까지의 점수로 끝납니다.</p><button class="btn" data-qy>그만하기</button>','계속 풀기');if(!g.tg&&g.ok+g.er)return finish();leave()}
+function leave(){const g=G;shut();if(!g)return;if(g.room&&g.on){g.end=spent();seat(true);return finish()}if(g.mode==='daily'||!(g.ok+g.er)){g.on=0;clearInterval(g.iv);close0();return draw()}finish()}
+
+/* ---------- 가족 대결: 방에 있는 동안 1초마다 서버를 본다 ---------- */
+const rq=(p,m,b,pr)=>TODO.req(DB.me,'/rest/v1/'+p,{method:m,...(b?{body:JSON.stringify(b)}:{}),headers:{Prefer:(pr||'')+'return=minimal'}});
+async function mkRoom(){if(busy||!meIn())return;busy=true;draw();const o=opt(),id=uuid(),u=DB.me;try{await rq(`math_rooms?host=eq.${u}&or=(start_at.is.null,made_at.lt.${encodeURIComponent(new Date(Date.now()-864e5).toISOString())})`,'DELETE');await rq('math_rooms','POST',{id,host:u,mode:bm,lv:o.lv,op:o.op,seed:id});await enter(id)}catch(e){toast('방을 만들지 못했습니다. '+(e.st===404?'매스링 설정을 먼저 해 주세요.':TODO.why(e)))}busy=false;draw()}
+async function enter(id){const u=DB.me;await rq('math_seats?on_conflict=room_id,user_id','POST',{room_id:id,user_id:u},'resolution=ignore-duplicates,');clearTimeout(B?.tm);B={id,u,seats:[],room:null,off:0,bad:0};tab='duel';poll()}
+async function join(id){if(busy)return;busy=true;try{await enter(id)}catch(e){DB.drop(id);toast(e.st===403||e.st===409?'이미 시작했거나 닫힌 방입니다.':'들어가지 못했습니다. '+TODO.why(e))}busy=false;draw()}
+async function poll(){const b=B;if(!b)return;clearTimeout(b.tm);const t=Date.now();
+  try{const r=await TODO.req(b.u,'/rest/v1/rpc/math_room',{method:'POST',body:JSON.stringify({p:b.id})}),t2=Date.now();if(B!==b)return;b.bad=0;
+    if(!r.room){B=null;DB.drop(b.id);cdOff();if(G?.room===b.id&&G.on)leave();else toast('방이 닫혔습니다.');return draw()}
+    b.off=r.now-(t+t2)/2;b.room=r.room;b.seats=r.seats;DB.drop(b.id);if(r.room.start&&!b.go){b.go=1;count(b)}}
+  catch(e){if(B!==b)return;if(++b.bad===4)toast('연결이 끊겨 다시 잇는 중입니다.')}
+  strip();if(!G?.on)draw();if(!over(b)||b.bad)b.tm=setTimeout(poll,document.hidden?3000:1000)}
+function strip(){if(!B||!G?.on||!G.room)return;set($('gr'),[...B.seats].map(x=>x.u===B.u?{...x,i:G.i,s:G.sc}:x).sort((a,b)=>b.s-a.s).map(x=>`<li class="${x.u===B.u?'m':''}">${esc(FAM.nm(x.u))}<br>${x.d?'끝':x.i+'번'} ${n$(x.s)}</li>`).join(''))}
+const cdOff=()=>{clearInterval(cdOff.t);$('cd').hidden=true};
+function count(b){let p=9;const f=()=>{if(B!==b)return cdOff();const n=Math.ceil((b.room.start-(Date.now()+b.off))/1000);if(n<=0){cdOff();return fight(b)}if(n!==p){p=n;$('cd').innerHTML=`곧 시작합니다<b>${Math.min(n,4)}</b>`;$('cd').hidden=false;snd('tap')}};shut();/* 혼자 풀던 것은 멈춘다 */if(G?.on){G.on=0;clearInterval(G.iv);close0()}cdOff.t=setInterval(f,60);f()}
+function fight(b){if(G?.on)return;const r=b.room,rg=rngOf(r.seed),tg=r.mode==='sprint'?20:15,seen=[],l=[];while(l.length<tg){const p=r.mode==='m19'?mk(ri(rg,11,19),'*',ri(rg,11,19)):basic(rg,r.lv,r.op);if(!seen.includes(p.txt)||seen.length>400){l.push(p)}seen.push(p.txt)}
+  last='battle';run({name:MD.battle,next:i=>l[i],tg,mode:'battle',mul:r.mode==='m19'?2:r.lv,info:roomT(r),room:b.id,t0:r.start-b.off});strip()}
+/* 내 자리 고치기. 보내는 동안 바뀌면 마지막 것만 다시 보낸다 */
+function seat(done){const b=B,g=G;if(!b||!g)return;b.want={idx:g.i,ok:g.ok,score:g.sc+(done&&g.i>=g.tg?bonus(g,g.end):0),done:!!done};push(b)}
+async function push(b){if(b.sending)return;b.sending=1;while(b.want){const w=b.want;b.want=null;try{await TODO.req(b.u,`/rest/v1/math_seats?room_id=eq.${b.id}&user_id=eq.${b.u}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(w)})}catch(e){if([400,403,404].includes(e.st)||e.lost)break;b.want??=w;await new Promise(r=>setTimeout(r,900))}}b.sending=0}
+function endRoom(up,l){tab='duel';snd('win');if(up)toast(`레벨 ${ga(l)} 되었습니다.`);draw();if(B)poll()}
+async function outRoom(){const b=B;if(!b)return;B=null;clearTimeout(b.tm);cdOff();draw();if(!b.room?.start)try{await rq(b.room?.host===b.u?`math_rooms?id=eq.${b.id}`:`math_seats?room_id=eq.${b.id}&user_id=eq.${b.u}`,'DELETE')}catch(e){}}
+
+/* ---------- 누르기 ---------- */
+function become(u){if(B)outRoom();shut();DB.choose(u);tab='home';draw();TODO.kick(50)}
+document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id!=='lf')return;const b=$('lb'),ad=$('la')?.checked;b.disabled=true;b.textContent='로그인하는 중';$('le').textContent='';const r=await TODO.login($('lm').value,$('lp').value);
+  if(r.m){if($('le')){$('le').textContent=r.m;b.disabled=false;b.textContent='로그인';$('lp').focus()}return}
+  if(ad)DB.adopt(r.uid);become(r.uid);await DB.retry();draw()});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const q=b.dataset;
+  if(q.k){if(e.detail===0)key(q.k)}
+  else if(q.tab){tab=q.tab;draw();scrollTo(0,0)}
+  else if(q.play)play(q.play);
+  else if('m9' in q)m9();
+  else if(q.r){setOpt({r:q.r});m9();draw()}else if(q.dn){setOpt({dan:+q.dn});m9()}else if(q.s){setOpt({s:q.s});m9()}
+  else if(q.lv){setOpt({lv:+q.lv});draw()}else if(q.op){setOpt({op:q.op});draw()}
+  else if(q.bm){bm=q.bm;draw()}else if(q.rm){rm=q.rm;draw()}else if(q.per){per=q.per;draw()}else if(q.cm){cm=q.cm;draw()}else if(q.mon){mon=q.mon;draw()}
+  else if(q.dan)danD(+q.dan);
+  else if(q.dango){setOpt({r:'single',dan:+q.dango,s:'15'});play('m19')}
+  else if(q.tip){const w=wrongs().find(x=>x.txt===q.tip);if(w)show(`<h2 id="dh">${esc(w.txt)} = ${w.ans}</h2>${tip(w)}`)}
+  else if(q.lk){const [k,v]=q.lk.split('|'),h=k==='h'&&HAT.find(x=>x[0]===v);if(h&&h[2]>lv())return toast(`레벨 ${ga(h[2])} 되면 쓸 수 있습니다.`);const l={...DB.look(DB.me),[k]:k==='c'||k==='f'?+v:v,at:Date.now()};DB.mut(m=>{m.look=l});snd('ok');draw()}
+  else if(q.wear){DB.mut(m=>{m.look={...DB.look(DB.me),h:q.wear,at:Date.now()}});shut();tab='deco';draw();scrollTo(0,0)}
+  else if(q.clap){const [i,k]=q.clap.split('|');DB.clap(i,+k)}
+  else if('hop' in q){snd('ok',2);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}
+  else if('seerank' in q){shut();tab='rank';rm='daily';draw();scrollTo(0,0)}
+  else if('mkroom' in q)mkRoom();else if(q.join)join(q.join);else if('bout' in q)outRoom();else if('again' in q){const r=B?.room;await outRoom();if(r){bm=r.mode;if(r.mode!=='m19')setOpt({lv:r.lv,op:r.op});mkRoom()}}
+  else if('bgo' in q){b.disabled=true;try{if(!await TODO.req(DB.me,'/rest/v1/rpc/math_go',{method:'POST',body:JSON.stringify({p:B.id})}))toast('아직 시작할 수 없습니다.')}catch(x){toast('시작하지 못했습니다. '+TODO.why(x))}poll()}
+  else if('quit' in q)quit();else if('qy' in q)leave();
+  else if('me' in q)acc();else if('lg' in q)logF(TODO.st(DB.me).lost?TODO.st(DB.me).email:'');
+  else if(q.acc){if(TODO.st(q.acc).lost)return logF(TODO.st(q.acc).email);become(q.acc)}
+  else if('guest' in q)become('');
+  else if('snd' in q){setOpt({snd:opt().snd?0:1});acc()}
+  else if('out' in q){if(DB.unsent()&&q.out!=='1'){b.dataset.out='1';b.textContent='아직 저장되지 않은 기록이 사라집니다. 그래도 로그아웃';return}if(B)outRoom();shut();DB.out();tab='home';draw()}
+  else if('re' in q){b.disabled=true;b.textContent='확인하는 중';await DB.retry();delete $('note').dataset.h;draw()}
+  else if('x' in q)shut()});
+$('gk').innerHTML=[1,2,3,4,5,6,7,8,9,'C',0,'B'].map(k=>`<button data-k="${k}"${k==='C'?' class="fn">모두 지움':k==='B'?' class="fn">지움':'>'+k}</button>`).join('');
+$('gk').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();key(b.dataset.k)}});
+addEventListener('keydown',e=>{if(!G?.on||$('dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('B');else if(e.key==='Escape')key('C');else return;e.preventDefault()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&B)poll()});
+FAM.start({get:()=>DB.me,cb:()=>{if(DB.d)draw()}});DB.start(draw);draw();TODO.start(()=>{if(!G?.on)draw()});setInterval(()=>{if(!G?.on)draw()},60000);
+/* 대결 화면을 보고 있으면 새 방을 더 자주 찾는다 */
+setInterval(()=>{if(tab==='duel'&&!B&&!document.hidden&&meIn())TODO.sync()},5000);
+</script>
+<script>if('serviceWorker' in navigator){const w=navigator.serviceWorker,had=!!w.controller;let on=0;
+const go=()=>document.querySelector('dialog[open]')||G?.on||B||/INPUT|TEXTAREA/.test(document.activeElement?.tagName)?setTimeout(go,2000):location.reload();
+w.addEventListener('controllerchange',()=>{if(had&&!on){on=1;go()}});
+w.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}navigator.storage?.persist?.().catch(()=>{});</script>
+</body>
+</html>
