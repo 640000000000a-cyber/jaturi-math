@@ -58,13 +58,16 @@ footer{color:var(--mute);font-size:15px;padding-block:4px 14px;order:3}.warn{col
 dialog{width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 40px);border:0;border-radius:28px;padding:22px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#43302b99}dialog label{display:block;margin-top:12px}dialog label.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:24px;height:24px;flex:none;accent-color:#d63f70}#dlg .btn{width:100%;margin-top:10px}dialog p{margin-top:8px;overflow-wrap:anywhere}dialog h3{margin:16px 0 8px}
 dialog .chips button{--line:light-dark(#d9c4be,#6b5660);background:var(--bg)}dialog .chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}dialog .chips small{display:block;font-size:14px;opacity:.85}#m9r button{flex:1 1 44%;text-align:start;border-radius:18px;padding:7px 14px}
 .tip{display:grid;gap:8px;margin-top:12px}.tip li{background:var(--soft);border-radius:16px;padding:10px 14px}.tip b{display:block;font-size:20px}
+.hero>.rc{grid-column:1/-1;width:100%;height:auto;border-radius:27px;background:#d63f70;padding:6px 20px;margin-top:8px}.rc small{display:block;font-size:14px;line-height:1.2}
+.ws{display:grid;gap:6px}.ws details{background:var(--soft);border-radius:16px;padding:0 14px}.ws summary{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:20px;cursor:pointer;list-style:none}.ws summary::-webkit-details-marker{display:none}.ws small{font-size:15px;color:var(--mute);text-decoration:underline}.ws details[open]{padding-bottom:12px}.ws .tip{margin-top:0}.ws .tip li{background:var(--bg)}
 /* 문제 푸는 화면 */
 #game{position:fixed;inset:0;z-index:5;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;background:#fffdf8 radial-gradient(#ffe9c9 3px,transparent 3.5px) 0 0/26px 26px;color:#43302b;color-scheme:light;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));--line:#d9c4be;--bg:#fff;--mute:#6a544e;user-select:none;-webkit-user-select:none}#game[hidden]{display:none}#game>*{width:100%;max-width:480px;margin-inline:auto}
 .gt{display:flex;align-items:center;justify-content:space-between;gap:10px}.gt>div{text-align:end;line-height:1.15}#gs{font-size:26px}#gc{display:block;min-height:1.2em}
 #gb{height:14px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 2px #43302b;overflow:hidden}#gb i{display:block;height:100%;background:#ffd23e}
 #gr{display:flex;gap:6px;margin-top:8px}#gr li{flex:1;background:#fff;border-radius:14px;padding:3px 4px;text-align:center;font-size:14.500px;line-height:1.25;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#gr .m{background:#ffe680}
 .gq{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}#gp .pet{width:clamp(64px,13dvh,120px);height:clamp(64px,13dvh,120px)}#gq{font-size:clamp(40px,12vw,58px);line-height:1.1;white-space:nowrap}#ga{min-width:180px;height:clamp(50px,8dvh,64px);border-radius:22px;background:#fff;box-shadow:inset 0 0 0 3px #43302b;display:grid;place-items:center;font-size:34px;padding:0 20px}#ga.x{background:#ffd9de}#ga.o{background:#d5f7df}#gf{min-height:1.5em;text-align:center;font-size:18px}
-#gk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#gk button{height:clamp(46px,8.600dvh,68px);border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2.500px #43302b;font-size:28px}#gk button:active{background:#ffe680}#gk .fn{background:#efe6e2;font-size:19px}
+#gk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#gk button{height:clamp(46px,8.600dvh,68px);border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2.500px #43302b;font-size:28px}#gk button:active{background:#ffe680}#gk .fn{background:#efe6e2;font-size:19px}#gk .en{background:#d63f70;color:#fff}#game:focus{outline:0}
+@media(max-height:480px) and (orientation:landscape){#game{grid-template:auto auto 1fr/1fr 1fr;gap:6px 20px}#gk{grid-area:1/2/-1/3;align-self:center}#game>*{max-width:none}#gq{font-size:40px}#gp .pet{width:56px;height:56px}#ga{height:50px}}
 #cd{position:fixed;inset:0;z-index:8;background:#43302bd9;color:#fff;display:grid;place-content:center;text-align:center;font-size:22px}#cd[hidden]{display:none}#cd b{font-size:130px;line-height:1.1}
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .rs{text-align:center}.rs>.pet{width:130px;height:130px;margin:0 auto}.rs .t3{margin-top:12px}.rs .t3 div{background:var(--soft)}.new{background:#ffe680;color:#43302b;border-radius:20px;padding:12px;margin-top:12px!important}
@@ -81,7 +84,7 @@ dialog .chips button{--line:light-dark(#d9c4be,#6b5660);background:var(--bg)}dia
 <nav class="pad" id="nav" aria-label="화면 고르기"></nav>
 <main class="pad" id="view"></main>
 <footer class="pad" id="sync" role="status"></footer>
-<div id="game" role="region" aria-label="문제 풀기" hidden><div class="gt"><button class="btn q" data-quit>그만하기</button><div><span id="gm"></span><br><span class="sm" id="gi"></span></div><div><span id="gs"></span><span class="sm" id="gc"></span></div></div>
+<div id="game" tabindex="-1" role="region" aria-label="문제 풀기" hidden><div class="gt"><button class="btn q" data-quit>그만하기</button><div><span id="gm"></span><br><span class="sm" id="gi"></span></div><div><span id="gs"></span><span class="sm" id="gc"></span></div></div>
 <div><div id="gb"><i></i></div><ul id="gr" hidden></ul></div>
 <div class="gq"><div id="gp"></div><div id="gq" aria-live="polite"></div><div id="ga" aria-label="내 답"></div><p id="gf" role="status"></p></div><div id="gk"></div></div>
 <div id="cd" role="status" hidden></div><canvas id="cf" aria-hidden="true" hidden></canvas>
@@ -230,7 +233,7 @@ const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|
 const canon=v=>Array.isArray(v)?'['+v.map(canon).join()+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join()+'}':JSON.stringify(v)??'null';
 
 const DB=(()=>{
-  const KEY='jaturi-math:',CK='jaturi-math-cur',GUEST='guest';let me='',D=null,off=0,err='',cb=()=>{},rooms=[];
+  const KEY='jaturi-math:',CK='jaturi-math-cur',GUEST='guest';let me='',D=null,off=0,err='',cb=()=>{},rooms=[],full=false;
   const raw=u=>{try{return JSON.parse(localStorage.getItem(KEY+u))}catch(e){return null}};
   /* me: 나만 보는 기록. xp와 m19는 기기마다 따로 세어 더하므로 두 기기에서 풀어도 줄지 않는다
      cell['13x17']=[푼 횟수, 틀리는 정도 0~1, 걸린 초, 시각], wr[글]=오답, days[날짜]=판 수, best[방식]=최고 점수
@@ -244,12 +247,13 @@ const DB=(()=>{
     /* 다시 맞힌 오답의 흔적은 60일, 남은 오답은 최근 80개까지 */
     const old=Date.now()-5184e6,l=Object.entries(o.wr).sort((x,y)=>y[1].at-x[1].at);let n=0;for(const [k,v] of l)if(v.x?v.at<old:++n>80)delete o.wr[k];
     const cut=dayAdd(today(),-1100);for(const k in o.days)if(k<cut)delete o.days[k];return o}
-  const edit=(f,u=me)=>{const d=u===me&&D?fix(raw(u)??D):load(u);f(d);const ok=save(u,d);if(u===me)D=d;return ok};
+  /* 저장 공간이 없어 못 적었으면(full) 기기에 남은 옛 기록 대신 지금 화면의 기록에 이어서 고친다 */
+  const edit=(f,u=me)=>{const d=u===me&&D?fix(full?D:raw(u)??D):load(u);f(d);const ok=save(u,d);if(u===me){D=d;full=!ok}return ok};
   const sum=o=>Object.values(o||{}).reduce((a,b)=>a+num(b),0);
   /* 레벨 n이 되려면 40*n*(n-1) */
   const lvl=xp=>Math.max(1,Math.floor((1+Math.sqrt(1+xp/10))/2+1e-9)),need=n=>40*n*(n-1);
   const streak=days=>{let d=today(),n=0;if(!days[d])d=dayAdd(d,-1);while(days[d]){n++;d=dayAdd(d,-1)}return n},lastDay=days=>Object.keys(days).filter(k=>days[k]).sort().pop()||null;
-  const pick=u=>{me=u;D=load(u);rooms=[];err='';off=0;TODO.use(u);cb()};
+  const pick=u=>{me=u;D=load(u);full=false;rooms=[];err='';off=0;TODO.use(u);cb()};
   const stored=()=>{try{return localStorage.getItem(CK)||''}catch(e){return ''}},choose=u=>{try{localStorage.setItem(CK,u||GUEST)}catch(e){}pick(u)};
   /* 이 기기에 로그인된 계정이 하나면 그 계정, 여럿이면 누구인지 묻는다(null) */
   function who(){const l=TODO.accts(),c=stored();if(l.includes(c))return c;if(c===GUEST)return '';return l.length===1?l[0]:null}
@@ -291,8 +295,8 @@ const DB=(()=>{
   const unsent=()=>!!(me&&D&&(D.y||D.q.length));
   function out(){const u=me;TODO.logout(u);FAM.forget(u);try{localStorage.removeItem(KEY+u);localStorage.removeItem(CK)}catch(e){}D=null;me='';const w=who();pick(w||'')}
   const sent=x=>!D.q.some(q=>q.id===x);
-  function start(f){cb=f;const w=who();me=w||'';D=load(me);TODO.use(me);addEventListener('storage',e=>{if(e.key===KEY+me&&e.newValue)D=load(me);if(e.key?.startsWith(KEY))cb()});TODO.hook({go,dirty:unsent})}
-  return {get me(){return me},get d(){return D},get err(){return err},get rooms(){return rooms},start,who,choose,pick,edit,mut,record,clap,look,lvl,need,sum,streak,mine,guest,adopt,unsent,out,sent,merge,go,last:lastDay,retry:()=>{off=0;return FAM.retry()},drop:i=>{rooms=rooms.filter(r=>r.id!==i)}}})();
+  function start(f){cb=f;const w=who();me=w||'';D=load(me);TODO.use(me);addEventListener('storage',e=>{if(e.key===KEY+me&&e.newValue&&!full)D=load(me);if(e.key?.startsWith(KEY))cb()});TODO.hook({go,dirty:unsent})}
+  return {get me(){return me},get d(){return D},get err(){return err},get full(){return full},get rooms(){return rooms},start,who,choose,pick,edit,mut,record,clap,look,lvl,need,sum,streak,mine,guest,adopt,unsent,out,sent,merge,go,last:lastDay,retry:()=>{off=0;return FAM.retry()},drop:i=>{rooms=rooms.filter(r=>r.id!==i)}}})();
 
 /* ---------- 캐릭터: 동물 8, 색 9, 표정 5, 꾸미개(레벨이 오르면 늘어남) ---------- */
 const ANI=[['rabbit','토끼'],['bear','곰'],['cat','고양이'],['dog','강아지'],['penguin','펭귄'],['moon','달토끼'],['dragon','아기 용'],['unicorn','유니콘']];
@@ -350,8 +354,14 @@ function danStat(){const c=DB.d.me.cell;return [11,12,13,14,15,16,17,18,19].map(
 function tip(p){const L=x=>`<li>${x}</li>`,big=Math.max(p.a,p.b),sm=Math.min(p.a,p.b);
   if(p.op==='*'&&sm>=11&&big<=19){const o=p.b-10,q=p.a-10,s=(p.a+o)*10;return `<ol class="tip">${L(`앞 수에 뒤 수의 일의 자리를 더해 10을 곱합니다. <b>(${p.a} + ${o}) × 10 = ${s}</b>`)}${L(`일의 자리끼리 곱합니다. <b>${q} × ${o} = ${q*o}</b>`)}${L(`두 수를 더합니다. <b>${s} + ${q*o} = ${p.ans}</b>`)}</ol>`}
   if(p.op==='*'&&big>=11&&big%10){const t=big-big%10,o=big%10;return `<ol class="tip">${L(`큰 수를 십의 자리와 일의 자리로 나눕니다. <b>${big} = ${t} + ${o}</b>`)}${L(`<b>${t} × ${sm} = ${t*sm}</b>, <b>${o} × ${sm} = ${o*sm}</b>`)}${L(`두 수를 더합니다. <b>${t*sm} + ${o*sm} = ${p.ans}</b>`)}</ol>`}
-  if(p.op==='-'){const u=Math.ceil(p.b/10)*10,k=u-p.b;return k&&u<=p.a?`<ol class="tip">${L(`빼는 수를 ${u}으로 올려 뺍니다. <b>${p.a} − ${u} = ${p.a-u}</b>`)}${L(`${k}만큼 더 뺐으니 돌려줍니다. <b>${p.a-u} + ${k} = ${p.ans}</b>`)}</ol>`:`<p>십의 자리부터 차례로 빼 보세요.</p>`}
-  if(p.op==='+'){const u=Math.ceil(p.b/10)*10,k=u-p.b;return k?`<ol class="tip">${L(`더하는 수를 ${u}으로 올려 더합니다. <b>${p.a} + ${u} = ${p.a+u}</b>`)}${L(`${k}만큼 더 더했으니 뺍니다. <b>${p.a+u} − ${k} = ${p.ans}</b>`)}</ol>`:'<p>십의 자리부터 차례로 더해 보세요.</p>'}
+  if(p.op==='*'&&big>=10&&big%10===0)return `<ol class="tip">${L(`0을 떼고 곱합니다. <b>${big/10} × ${sm} = ${p.ans/10}</b>`)}${L(`뗀 0을 다시 붙입니다. <b>${p.ans}</b>`)}</ol>`;
+  if(p.op==='*'&&big<10&&sm===2)return `<p>같은 수를 두 번 더합니다. <b>${big} + ${big} = ${p.ans}</b></p>`;
+  if(p.op==='*'&&big<10&&sm>2)return `<ol class="tip">${L(`아는 곱셈에서 한 번만 더 더합니다. <b>${big} × ${sm-1} = ${big*(sm-1)}</b>`)}${L(`<b>${big*(sm-1)} + ${big} = ${p.ans}</b>`)}</ol>`;
+  /* 일의 자리가 7~9면 올려서 셈하고, 아니면 몇십과 몇으로 갈라 셈한다 */
+  if(p.op==='-'||p.op==='+'){const mi=p.op==='-',f=mi?-1:1,S=mi?'−':'+',T=mi?'+':'−',u=Math.ceil(p.b/10)*10,k=u-p.b,o=p.b%10,t=p.b-o;
+    if(k&&k<=3&&(!mi||u<=p.a))return `<ol class="tip">${L(`${p.b} 대신 ${u}을 ${mi?'뺍':'더합'}니다. <b>${p.a} ${S} ${u} = ${p.a+f*u}</b>`)}${L(`${k}만큼 더 ${mi?'뺐으니 돌려줍':'더했으니 뺍'}니다. <b>${p.a+f*u} ${T} ${k} = ${p.ans}</b>`)}</ol>`;
+    if(t&&o)return `<ol class="tip">${L(`${p.b}에서 ${t}부터 ${mi?'뺍':'더합'}니다. <b>${p.a} ${S} ${t} = ${p.a+f*t}</b>`)}${L(`남은 ${o}도 ${mi?'뺍':'더합'}니다. <b>${p.a+f*t} ${S} ${o} = ${p.ans}</b>`)}</ol>`;
+    return `<p>큰 자리부터 차례로 ${mi?'빼':'더해'} 보세요. <b>${p.txt??p.a+' '+S+' '+p.b} = ${p.ans}</b></p>`}
   return p.op==='/'?`<p>곱셈으로 바꾸어 생각합니다. <b>${p.b} × ${p.ans} = ${p.a}</b></p>`:'<p>천천히 한 번 더 떠올려 보세요.</p>'}
 const $=i=>document.getElementById(i),MD={daily:'오늘의 챌린지',m19:'19단 15문제',speed:'60초',sprint:'20문제',battle:'가족 대결'},LV=['','초급','중급','고급','마스터'],LD=['','한 자리 곱셈과 쉬운 덧셈, 뺄셈','두 자리 덧셈, 뺄셈과 곱셈','세 자리 셈과 두 자리 곱셈','큰 수 셈'],OP={MIX:'섞어서','+':'더하기','-':'빼기','*':'곱하기','/':'나누기'};
 const SV=(b,s='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${s}>${b}</svg>`;
@@ -361,7 +371,7 @@ const STAMP='<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#ff8fb3" strok
 let tab='home',rm='daily',per='week',cm='daily',mon='',bm='m19',G=null,B=null,tt=0,busy=false,last=null;
 const set=(e,h)=>{if(e.dataset.h===h)return;const f=e.contains(document.activeElement)&&document.activeElement.id;e.dataset.h=h;e.innerHTML=h;if(f)$(f)?.focus({preventScroll:true})};
 const fam=()=>[...FAM.fam('parent'),...FAM.fam('child')],meIn=()=>!!DB.me&&!!FAM.me(DB.me),nameOf=u=>FAM.me(u)?.name||TODO.name(u)||TODO.st(u).email.split('@')[0]||'계정',P=()=>DB.d.me;
-const opt=()=>({lv:2,op:'MIX',snd:1,r:'basic',dan:14,s:'15',...P().set}),setOpt=o=>DB.mut(m=>{m.set={...opt(),...o,at:Date.now()}}),xpNow=()=>DB.sum(P().xp),lv=()=>DB.lvl(xpNow());
+const opt=()=>({lv:2,op:'MIX',snd:1,r:'basic',dan:14,s:'15',cf:0,...P().set}),setOpt=o=>DB.mut(m=>{m.set={...opt(),...o,at:Date.now()}}),xpNow=()=>DB.sum(P().xp),lv=()=>DB.lvl(xpNow());
 const n$=n=>Math.round(n).toLocaleString('ko-KR'),sec=s=>s>=3600?Math.floor(s/3600)+'시간':s>=60?`${Math.floor(s/60)}분 ${Math.round(s%60)}초`:(Math.round(s*10)/10)+'초';
 const myDaily=()=>DB.mine().find(s=>s.mode==='daily'&&s.day===today());
 /* 받침에 맞는 조사 */
@@ -379,20 +389,26 @@ function draw(){
   const card=(p,b)=>`<div class="note"><p>${p}</p>${b}</div>`,lg='<button class="btn" data-lg>로그인</button>',re='<button class="btn" data-re>다시 확인</button>',wait=DB.rooms.find(r=>r.host!==u);
   set($('note'),!u?card('가족 계정으로 로그인하면 기록이 저장되고 가족과 겨룰 수 있습니다.',lg):s.lost?card('로그인이 풀렸습니다. 다시 로그인하면 그동안의 기록도 올라갑니다.',lg):er==='none'?card('이 계정은 가족 명단에 없어 연습만 할 수 있습니다.',re):er==='table'||DB.err==='table'?card('Supabase에서 매스링 설정을 아직 하지 않았습니다. 지금은 이 기기에만 저장됩니다.',re):wait&&(!B||over(B))?card(`${esc(FAM.nm(wait.host))}님이 대결방을 열었습니다. ${esc(roomT(wait))}`,`<button class="btn" data-join="${wait.id}">들어가기</button>`):'');
   set($('nav'),TABS.map(([k,t,i])=>`<button id="n-${k}" data-tab="${k}"${tab===k?' aria-current="page"':''}${k==='duel'&&(wait||B&&!over(B))?' class="dt"':''}>${SV(i)}${t}</button>`).join(''));
-  $('sync').className='pad'+(DB.err&&DB.err!=='table'||er&&er!=='table'&&er!=='none'?' warn':'');$('sync').textContent=!u?'이 기기에만 저장됩니다.':DB.err==='table'||er==='table'||er==='none'?'':DB.err||er||(DB.unsent()?'계정에 저장하는 중입니다.':meIn()?'계정에 저장됨. 오답과 약한 단은 나에게만 보입니다.':'가족 명단을 확인하고 있습니다.');
+  $('sync').className='pad'+(DB.full||DB.err&&DB.err!=='table'||er&&er!=='table'&&er!=='none'?' warn':'');$('sync').textContent=DB.full?'이 기기의 저장 공간이 가득 차 기록을 적지 못했습니다. 사진이나 앱을 정리한 뒤 한 판 더 풀면 저장됩니다.':!u?'이 기기에만 저장됩니다.':DB.err==='table'||er==='table'||er==='none'?'':DB.err||er||(DB.unsent()?'계정에 저장하는 중입니다.':meIn()?'계정에 저장됨. 오답과 약한 단은 나에게만 보입니다.':'가족 명단을 확인하고 있습니다.');
   set($('view'),{home,duel,rank,log,deco}[tab]())}
 const whoL=()=>`<div class="who">${TODO.accts().map(u=>`<button data-acc="${u}"${u===DB.me?' aria-current="true"':''}>${pet(DB.look(u))}<span>${esc(nameOf(u))}<small>${esc(TODO.st(u).email)}${TODO.st(u).lost?', 다시 로그인 필요':''}</small></span></button>`).join('')}</div>`;
 const chip=(k,v,on,t)=>`<button id="c-${k}-${esc(v)}" data-${k}="${esc(v)}" aria-pressed="${on}">${t}</button>`;
 function home(){
-  const x=xpNow(),l=lv(),a=DB.need(l),b=DB.need(l+1),sk=DB.streak(P().days),t=today(),o=opt(),my=myDaily(),dl=P()&&DB.d.dl?.day===t?DB.d.dl:null,wr=wrongs().length,wd=(new Date().getDay()+6)%7,m0=dayAdd(t,-wd),done=P().days[t];
+  const x=xpNow(),l=lv(),a=DB.need(l),b=DB.need(l+1),sk=DB.streak(P().days),t=today(),o=opt(),my=myDaily(),dl=P()&&DB.d.dl?.day===t?DB.d.dl:null,wr=dueWr().length,wd=(new Date().getDay()+6)%7,m0=dayAdd(t,-wd),done=P().days[t];
   const hi=sk>=2?`${sk}일째 이어 가는 중이에요.`:done?'오늘 도장을 찍었어요.':'한 판만 풀면 오늘 도장이 찍혀요.';
-  return `<div class="g"><section class="a hero"><button data-hop aria-label="캐릭터 쓰다듬기" id="hp">${pet(DB.look(DB.me))}</button><div><div class="r"><h2>레벨 ${l}</h2><span class="sm">다음까지 ${n$(b-x)}</span></div><div class="bar"><i style="width:${Math.max(5,(x-a)/(b-a)*100)}%"></i></div><p>${hi}</p></div>
+  return `<div class="g"><section class="a hero"><button data-hop aria-label="캐릭터 쓰다듬기" id="hp">${pet(DB.look(DB.me))}</button><div><div class="r"><h2>레벨 ${l}</h2><span class="sm">다음까지 ${n$(b-x)}</span></div><div class="bar"><i style="width:${Math.max(5,(x-a)/(b-a)*100)}%"></i></div><p>${hi}</p></div><button class="btn go rc" id="rc" data-play="${reco()[0]}"><small>지금은 이것부터</small>${reco()[1]}</button>
   <div class="wk">${[...'월화수목금토일'].map((c,i)=>{const d=dayAdd(m0,i),y=P().days[d];return `<div>${c}<span class="st${d===t?' t':''}"${y?` role="img" aria-label="${c}요일 도장"`:''}>${y?STAMP:''}</span></div>`}).join('')}</div></section>
   <section class="pk"><h2>오늘의 가족 챌린지</h2><p>온 가족이 똑같은 15문제를 풉니다. 순위에는 첫 도전만 오릅니다.</p>${meIn()?famDaily():''}${!DB.me?'<button class="btn go w" data-lg>로그인하고 도전</button>':my?`<button class="btn q w" data-play="dailyx">같은 문제 다시 연습</button>`:`<button class="btn go w" data-play="daily">${dl?`이어서 풀기 (${dl.i+1}번째)`:'도전하기'}</button>`}</section>
   <section class="mn"><h2>19단</h2><p>약한 칸이 더 자주 나옵니다. 지금은 ${RNG[o.r][0].replace('한 단만',o.dan+'단만')}입니다.</p><button class="btn go w" data-m9>19단 풀기</button><button class="btn q w" data-play="weak"${weakCells().length?'':' disabled'}>${weakCells().length?`약한 칸 ${Math.min(12,weakCells().length)}개만 풀기`:'약한 칸이 아직 없습니다'}</button></section>
-  <section class="sk"><h2>오답 다시 풀기</h2><p>${wr?`다시 풀 문제가 ${wr}개 있습니다. 맞히면 목록에서 사라집니다.`:'틀린 문제가 없습니다. 틀리면 여기에 모입니다.'}</p><button class="btn go w" data-play="review"${wr?'':' disabled'}>다시 풀기</button></section>
-  <section class="lv"><h2>기본 연습</h2><div class="chips" role="group" aria-label="난이도">${[1,2,3,4].map(i=>chip('lv',i,o.lv===i,LV[i])).join('')}</div><p class="sm">${LD[o.lv]}</p><div class="chips" role="group" aria-label="셈">${Object.keys(OP).map(k=>chip('op',k,o.op===k,OP[k])).join('')}</div><div class="r"><button class="btn go" style="flex:1" data-play="speed">60초</button><button class="btn go" style="flex:1" data-play="sprint">20문제</button></div></section></div>`}
+  <section class="sk"><h2>오답 다시 풀기</h2><p>${wrN()}</p><button class="btn go w" data-play="review"${wr?'':' disabled'}>다시 풀기</button></section>
+  <section class="lv"><h2>기본 연습</h2><div class="chips" role="group" aria-label="난이도">${[1,2,3,4].map(i=>chip('lv',i,o.lv===i,LV[i])).join('')}</div><p class="sm">${LD[o.lv]}</p><div class="chips" role="group" aria-label="셈">${Object.keys(OP).map(k=>chip('op',k,o.op===k,OP[k])).join('')}</div><div class="r"><button class="btn go" style="flex:1" data-play="speed">60초</button><button class="btn go" style="flex:1" data-play="sprint">20문제</button></div></section>
+  <section class="or"><h2>풀기 설정</h2><h3>채점</h3><div class="chips" role="group" aria-label="채점">${chip('cf',0,!o.cf,'쓰면 바로')}${chip('cf',1,!!o.cf,'확인을 누르면')}</div><p class="sm">잘못 눌러서 틀리는 일이 잦으면 ‘확인을 누르면’을 고르세요.</p><h3>소리</h3><div class="chips" role="group" aria-label="소리">${chip('sd',1,!!o.snd,'켜기')}${chip('sd',0,!o.snd,'끄기')}</div></section></div>`}
+/* 지금 하면 가장 좋은 한 판 */
+function reco(){const w=dueWr().length,c=weakCells().length;return meIn()&&!myDaily()?['daily',DB.d.dl?.day===today()?'가족 챌린지 이어서 풀기':'오늘의 가족 챌린지 도전']:w?['review',`오답 ${Math.min(15,w)}개 다시 풀기`]:c>2?['weak','약한 칸 연습하기']:['m19','19단 한 판 풀기']}
 function famDaily(){const t=today();return `<ul class="fa">${fam().map(f=>{const s=Object.values(DB.d.sc).find(x=>x.user_id===f.user_id&&x.mode==='daily'&&x.day===t);return `<li>${pet(DB.look(f.user_id),s?'ok':'')}${esc(f.name)}<b>${s?n$(s.score):'아직'}</b></li>`}).join('')}</ul>`}
+/* 오답은 맞힐 때마다 다음 날, 3일 뒤에 다시 나오고 세 번째 맞히면 목록에서 빠진다. g: 맞힌 횟수, due: 다시 볼 날(없으면 바로) */
+const dueWr=()=>wrongs().filter(w=>!w.due||w.due<=today()),WAIT=[0,1,3],passed=w=>{const n=num(w.g)+1;Object.assign(w,n>=WAIT.length?{x:1,at:Date.now()}:{g:n,due:dayAdd(today(),WAIT[n]),at:Date.now()})};
+const wrN=()=>{const n=dueWr().length,l=wrongs().filter(w=>w.due>today()).map(w=>w.due).sort();return n?`지금 다시 풀 문제가 ${n}개 있습니다. 맞히면 다음 날과 3일 뒤에 한 번씩 더 나오고, 세 번 맞히면 목록에서 빠집니다.`:l.length?`오늘 볼 것은 다 풀었습니다. 다음은 ${md(l[0])}에 나옵니다.`:'틀린 문제가 없습니다. 틀리면 여기에 모입니다.'},md=d=>`${+String(d).slice(5,7)}월 ${+String(d).slice(8,10)}일`;
 const wrongs=()=>Object.entries(P().wr).filter(([,v])=>!v.x).sort((a,b)=>b[1].at-a[1].at).map(([k,v])=>({...v,txt:k}));
 const roomT=r=>r.mode==='m19'?'19단 15문제':`${LV[r.lv]} ${OP[r.op]} ${r.mode==='sprint'?20:15}문제`;
 function duel(){
@@ -407,7 +423,10 @@ function rank(){
   const t=today(),wd=(new Date().getDay()+6)%7,from=rm==='daily'?t:per==='week'?dayAdd(t,-wd):t.slice(0,8)+'01',l=Object.values(DB.d.sc).filter(s=>s.mode===rm&&s.day>=from&&s.day<=t),top=fam().map(f=>({f,s:l.filter(s=>s.user_id===f.user_id).sort((a,b)=>b.score-a.score||a.secs-b.secs)[0]})).sort((a,b)=>(b.s?.score??-1)-(a.s?.score??-1)||(a.s?.secs||0)-(b.s?.secs||0));
   const feed=Object.values(DB.d.sc).sort((a,b)=>a.made_at<b.made_at?1:-1).slice(0,8);
   return `<div class="g"><section><h2>가족 순위</h2><div class="chips" role="group" aria-label="방식">${['daily','m19','speed','sprint'].map(k=>chip('rm',k,rm===k,MD[k])).join('')}</div>${rm==='daily'?'':`<div class="chips" role="group" aria-label="기간">${chip('per','week',per==='week','이번 주')}${chip('per','month',per==='month','이번 달')}</div>`}<ul class="li rk">${top.map(({f,s},i)=>`<li><span class="no ${s?'n'+(i+1):''}">${s?i+1:''}</span>${pet(DB.look(f.user_id),s&&!i?'win':'')}<div>${esc(f.name)}<p class="sm">${s?`${s.info?esc(s.info)+', ':''}${s.ok}개 맞힘, ${sec(s.secs)}`:'아직 기록이 없습니다'}</p></div><b>${s?n$(s.score):''}</b></li>`).join('')}</ul></section>
-  <section class="pk"><h2>가족 소식</h2>${feed.length?`<ul class="li">${feed.map(s=>{const c=DB.d.cl[s.id]||{},own=s.user_id===DB.me,by=Object.entries(c).filter(([u,k])=>k&&u!==DB.me);return `<li>${pet(DB.look(s.user_id))}<div>${esc(FAM.nm(s.user_id))}<p class="sm">${MD[s.mode]}, ${FAM.when(s.made_at)}</p></div><b>${n$(s.score)}</b>${own&&!by.length?'':`<div class="cl">${own?'':[1,2,3].map(k=>`<button id="cl${k}${s.id}" data-clap="${s.id}|${k}" aria-pressed="${c[DB.me]===k}" aria-label="${KN[k]} 보내기">${K[k]}</button>`).join('')}${by.map(([u,k])=>`<span>${K[k]}${esc(FAM.nm(u))}</span>`).join('')}</div>`}</li>`}).join('')}</ul>`:'<p>아직 소식이 없습니다. 첫 기록을 남겨 보세요.</p>'}</section></div>`}
+  <section class="mn"><h2>이번 주 함께 푼 문제</h2>${together()}</section><section class="pk"><h2>가족 소식</h2>${feed.length?`<ul class="li">${feed.map(s=>{const c=DB.d.cl[s.id]||{},own=s.user_id===DB.me,by=Object.entries(c).filter(([u,k])=>k&&u!==DB.me);return `<li>${pet(DB.look(s.user_id))}<div>${esc(FAM.nm(s.user_id))}<p class="sm">${MD[s.mode]}, ${FAM.when(s.made_at)}</p></div><b>${n$(s.score)}</b>${own&&!by.length?'':`<div class="cl">${own?'':[1,2,3].map(k=>`<button id="cl${k}${s.id}" data-clap="${s.id}|${k}" aria-pressed="${c[DB.me]===k}" aria-label="${KN[k]} 보내기">${K[k]}</button>`).join('')}${by.map(([u,k])=>`<span>${K[k]}${esc(FAM.nm(u))}</span>`).join('')}</div>`}</li>`}).join('')}</ul>`:'<p>아직 소식이 없습니다. 첫 기록을 남겨 보세요.</p>'}</section></div>`}
+/* 겨루기만이 아니라 함께 채우는 목표. 300개를 채울 때마다 다음 300개로 넘어간다 */
+function together(){const from=dayAdd(today(),-((new Date().getDay()+6)%7)),l=Object.values(DB.d.sc).filter(s=>s.day>=from&&s.day<=today()),n=l.reduce((a,s)=>a+num(s.ok),0),g=(Math.floor(n/300)+1)*300,w=fam().filter(f=>l.some(s=>s.user_id===f.user_id));
+  return `<div class="bar"><i style="width:${Math.max(3,(n%300)/3)}%"></i></div><p>온 가족이 ${n$(n)}개를 맞혔습니다. ${n$(g)}개까지 ${n$(g-n)}개 남았습니다.</p><p class="sm">${w.length?`${w.map(f=>esc(f.name)).join(', ')} 참여. `:''}챌린지, 19단 15문제, 60초, 20문제, 대결에서 맞힌 것을 더합니다.</p>`}
 function log(){
   const m=P(),days=Object.values(m.days).filter(Boolean).length,sk=DB.streak(m.days),t=today(),M=mon||t.slice(0,7),[y,mm]=M.split('-').map(Number),f=(new Date(y,mm-1,1).getDay()+6)%7,n=new Date(y,mm,0).getDate();
   const ms=['daily','m19','speed','sprint','battle'],h=DB.mine().filter(s=>s.mode===cm).sort((a,b)=>a.made_at<b.made_at?-1:1).slice(-8),mx=Math.max(1,...h.map(s=>s.score)),dn=danStat(),wk=dn.filter(x=>x.n>=5).sort((a,b)=>b.w-a.w)[0],wr=wrongs();
@@ -415,7 +434,7 @@ function log(){
   <div class="cal">${[...'월화수목금토일'].map(c=>`<span>${c}</span>`).join('')}${'<span></span>'.repeat(f)}${Array.from({length:n},(_,i)=>{const d=M+'-'+String(i+1).padStart(2,'0'),v=m.days[d];return `<span class="d${d===t?' t':''}"${v?` role="img" aria-label="${i+1}일 도장, ${v}판"`:''}>${v?STAMP:i+1}</span>`}).join('')}</div></section>
   <section class="mn"><h2>약한 단 찾기</h2><p>${wk&&wk.w>=.5?`지금은 ${wk.d}단이 가장 약합니다.`:wk?'눈에 띄게 약한 단이 없습니다.':'19단을 풀면 단마다 얼마나 익숙한지 보입니다.'} 단을 누르면 칸마다 볼 수 있습니다.</p><div class="dn">${dn.map(x=>{const g=x.m?clamp(1-x.w/3,.06,1):0;return `<button data-dan="${x.d}"><span>${x.d}단</span><span class="m"><i style="width:${g*100}%;background:${g<.55?'#ff6b78':g<.8?'#ffc02e':'#4fb873'}"></i></span><span class="sm">${x.m?`정답 ${Math.round((1-x.e)*100)}%, ${x.t.toFixed(1)}초`:'아직 없음'}</span></button>`}).join('')}</div></section>
   <section class="lv"><h2>점수 흐름</h2><div class="chips" role="group" aria-label="방식">${ms.map(k=>chip('cm',k,cm===k,MD[k])).join('')}</div>${h.length?`<div class="ch">${h.map(s=>`<div>${n$(s.score)}<i style="height:${s.score/mx*78}%"></i></div>`).join('')}</div><p class="sm">최근 ${h.length}판입니다. 가장 높은 점수는 ${n$(m.best[cm]||mx)}점입니다.</p>`:'<p>이 방식으로 푼 기록이 아직 없습니다.</p>'}</section>
-  <section class="sk"><h2>오답 노트</h2>${wr.length?`<ul class="li wr">${wr.slice(0,20).map(w=>`<li><div><b>${esc(w.txt)} = ${w.ans}</b><p class="sm">내가 쓴 답 ${esc(w.u)}</p></div><button data-tip="${esc(w.txt)}">푸는 법</button></li>`).join('')}</ul>${wr.length>20?`<p class="sm">그 밖에 ${wr.length-20}개가 더 있습니다.</p>`:''}<button class="btn go w" data-play="review">다시 풀기</button>`:'<p>틀린 문제가 없습니다.</p>'}</section></div>`}
+  <section class="sk"><h2>오답 노트</h2>${wr.length?`<ul class="li wr">${wr.slice(0,20).map(w=>`<li><div><b>${esc(w.txt)} = ${w.ans}</b><p class="sm">내가 쓴 답 ${esc(w.u)}${w.due>today()?`, ${md(w.due)}에 다시`:''}</p></div><button data-tip="${esc(w.txt)}">푸는 법</button></li>`).join('')}</ul>${wr.length>20?`<p class="sm">그 밖에 ${wr.length-20}개가 더 있습니다.</p>`:''}${dueWr().length?'<button class="btn go w" data-play="review">다시 풀기</button>':`<p>${wrN()}</p>`}`:'<p>틀린 문제가 없습니다.</p>'}</section></div>`}
 function deco(){const l=DB.look(DB.me),v=lv(),nx=HAT.find(h=>h[2]>v);
   return `<div class="g"><section class="big"><h2>내 캐릭터</h2>${pet(l,'')}<p>${nx?`레벨 ${ga(nx[2])} 되면 ${nx[1]}을(를) 쓸 수 있습니다.`.replace(/(\S+)을\(를\)/,(_,w)=>w+((w.charCodeAt(w.length-1)-44032)%28?'을':'를')):'꾸미개를 모두 모았습니다.'}</p></section><section class="sk"><h2>동물</h2><div class="dr">${ANI.map(([k,t])=>`<button id="d-a-${k}" data-lk="a|${k}" aria-pressed="${l.a===k}">${pet({...l,a:k,h:'none'})}${t}</button>`).join('')}</div></section>
   <section class="mn"><h2>색</h2><div class="cs">${COL.map(([c,t],i)=>`<button id="d-c-${i}" data-lk="c|${i}" aria-pressed="${l.c===i}" aria-label="${t}" style="background:${c}"></button>`).join('')}</div><h2 style="margin-top:20px">표정</h2><div class="dr">${FACE.map((t,i)=>`<button id="d-f-${i}" data-lk="f|${i}" aria-pressed="${l.f===i}">${pet({...l,f:i,h:'none'})}${t}</button>`).join('')}</div></section>
@@ -444,38 +463,45 @@ function play(k){
   else if(k==='sprint')g={name:'20문제',next:noRep(bs),tg:20,mode:'sprint',mul:o.lv,info:inf};
   else if(k==='m19'){const n=o.r==='single'?o.dan+'단':RNG[o.r][0];g={name:n,next:gen19(o.r,o.dan),tg:o.s==='15'?15:0,lim:o.s==='60'?60:0,mode:o.s==='15'?'m19':'',mul:o.r==='vedic'?2:1.5,info:n}}
   else if(k==='weak'){const c=weakCells().slice(0,12);if(!c.length)return;let q=[];g={name:'약한 칸 연습',next:()=>{if(!q.length)q=[...c].sort(()=>Math.random()-.5);const x=q.pop();return Math.random()<.5?mk(x.a,'*',x.b):mk(x.b,'*',x.a)},tg:15,mul:1.5}}
-  else if(k==='review'){const l=wrongs().slice(0,15);if(!l.length)return;g={name:'오답 다시 풀기',rv:l.map(w=>mk(w.a,w.op,w.b)),tg:l.length};g.next=()=>g.rv[0]}
+  else if(k==='review'){const l=dueWr().slice(0,15);if(!l.length)return;g={name:'오답 다시 풀기',rv:l.map(w=>mk(w.a,w.op,w.b)),tg:l.length};g.next=()=>g.rv[0]}
   last=k;shut();run(g)}
 function run(g){
-  G={k:'',mul:1,lim:0,mode:'',info:'',day:today(),i:0,inp:'',sc:0,ok:0,er:0,st:0,bst:0,t0:Date.now(),ta:0,hold:0,m9:0,on:1,...g};G.look=DB.look(DB.me);$('game').hidden=false;document.body.style.overflow='hidden';$('gr').hidden=!G.room;$('gf').textContent='';
+  G={k:'',mul:1,lim:0,mode:'',info:'',day:today(),i:0,inp:'',sc:0,ok:0,er:0,st:0,bst:0,t0:Date.now(),ta:0,hold:0,m9:0,on:1,...g};G.look=DB.look(DB.me);$('game').hidden=false;document.body.style.overflow='hidden';$('gr').hidden=!G.room;$('gf').textContent='';G.ws=[];G.cf=!!opt().cf;/* 순위도 제한 시간도 없는 연습: 시계를 감추고, 틀리면 정답을 따라 써 본다 */G.calm=!G.mode&&!G.lim&&!G.room;pad();behind(true);$('game').focus({preventScroll:true});if(!history.state?.game)try{history.pushState({game:1},'')}catch(e){}
   if(G.tg&&G.i>=G.tg)return finish();if(G.mode==='daily')keepDl();ask();G.iv=setInterval(hud,200)}
 const keepDl=()=>DB.edit(d=>{d.dl={day:G.day,i:G.i,sc:G.sc,ok:G.ok,er:G.er,st:G.st,bst:G.bst,t0:G.t0,m9:G.m9,end:G.end}});
-function ask(){G.p=G.next(G.i);G.inp='';G.hold=0;G.ta=Date.now();$('gq').textContent=G.p.txt;$('ga').className='';$('ga').textContent='';set($('gp'),pet(G.look));hud()}
+const behind=v=>document.querySelectorAll('header,#note,#gate,nav,main,footer').forEach(e=>{e.inert=v});
+function ask(){G.p=G.next(G.i);G.inp='';G.hold=0;G.fix=0;if(G.calm)$('gf').textContent='';G.ta=Date.now();$('gq').textContent=G.p.txt;$('ga').className='';$('ga').textContent='';set($('gp'),pet(G.look));hud()}
 const mult=s=>s>=10?3:s>=6?2:s>=3?1.5:1,spent=()=>(Date.now()-G.t0)/1000;
 function hud(){if(!G?.on)return;const e=spent();$('gs').textContent=n$(G.sc);const m=mult(G.st);$('gc').textContent=G.st>1?`${G.st}번 연속${m>1?`, ${m}배`:''}`:'';
-  $('gm').textContent=G.rv?`남은 문제 ${G.rv.length}`:G.tg?`${Math.min(G.i+1,G.tg)} / ${G.tg}`:G.lim?`${Math.max(0,Math.ceil(G.lim-e))}초`:`${G.ok}개 맞힘`;$('gi').textContent=G.lim?`${G.ok}개 맞힘`:e<3600?`${Math.floor(e/60)}:${String(Math.floor(e%60)).padStart(2,'0')}`:sec(e);
+  $('gm').textContent=G.rv?`남은 문제 ${G.rv.length}`:G.tg?`${Math.min(G.i+1,G.tg)} / ${G.tg}`:G.lim?`${Math.max(0,Math.ceil(G.lim-e))}초`:`${G.ok}개 맞힘`;$('gi').textContent=G.calm?(G.tg?`${G.ok}개 맞힘`:''):G.lim?`${G.ok}개 맞힘`:e<3600?`${Math.floor(e/60)}:${String(Math.floor(e%60)).padStart(2,'0')}`:sec(e);
   $('gb').firstChild.style.width=(G.rv?1-G.rv.length/G.tg:G.tg?G.i/G.tg:G.lim?1-e/G.lim:1)*100+'%';if(G.lim&&e>=G.lim)finish()}
-function key(k){if(!G?.on||G.hold||$('dlg').open)return;const w=String(G.p.ans);if(k==='C')G.inp='';else if(k==='B')G.inp=G.inp.slice(0,-1);else if(G.inp.length<w.length)G.inp+=k;$('ga').textContent=G.inp;if(G.inp.length>=w.length)judge(G.inp===w);else snd('tap')}
+function key(k){if(!G?.on||G.hold||$('dlg').open)return;const w=String(G.p.ans);if(k==='C')G.inp='';else if(k==='B')G.inp=G.inp.slice(0,-1);else if(k==='E'){if(!G.inp)return}else if(G.inp.length<(G.cf?Math.max(4,w.length):w.length))G.inp+=k;$('ga').textContent=G.inp;
+  if(G.cf?k!=='E':G.inp.length<w.length)return snd('tap');if(G.fix)return retype(G.inp===w);judge(G.inp===w)}
+/* 정답 따라 쓰기: 바르게 쓰면 다음 문제로 간다. 점수와 기록에는 넣지 않는다 */
+function retype(ok){const g=G;if(!ok){g.inp='';$('ga').textContent='';$('gf').textContent=`정답은 ${g.p.ans}입니다. 그대로 써 보세요`;return snd('err')}
+  g.hold=1;$('ga').className='o';$('gf').textContent='좋아요, 다음 문제로 갑니다';snd('tap');setTimeout(()=>{if(G!==g||!g.on)return;g.fix===2?finish():ask()},400)}
 function judge(ok){
   const g=G,p=g.p,t=clamp((Date.now()-g.ta)/1000,.3,30),u=g.inp;
   if(is19(p)){if(ok)g.m9++;DB.edit(d=>{const k=ckey(p.a,p.b),c=d.me.cell[k];d.me.cell[k]=c?[c[0]+1,Math.round((c[1]*.65+(ok?0:.35))*100)/100,Math.round((c[2]*.6+t*.4)*10)/10,Date.now()]:[1,ok?0:.6,Math.round(t*10)/10,Date.now()];d.y=1})}
-  if(ok){g.ok++;g.st++;g.bst=Math.max(g.bst,g.st);const v=Math.round(100*(p.w||g.mul)*mult(g.st));g.sc+=v;snd('ok',g.st);if(g.rv){g.rv.shift();DB.edit(d=>{const w=d.me.wr[p.txt];if(w)Object.assign(w,{x:1,at:Date.now()});d.y=1})}}
-  else{g.er++;g.st=0;snd('err');if(g.rv)g.rv.push(g.rv.shift());DB.edit(d=>{d.me.wr[p.txt]={a:p.a,b:p.b,op:p.op,ans:p.ans,u,x:0,at:Date.now()};d.y=1})}
+  if(ok){g.ok++;g.st++;g.bst=Math.max(g.bst,g.st);const v=Math.round(100*(p.w||g.mul)*mult(g.st));g.sc+=v;snd('ok',g.st);if(g.rv){g.rv.shift();DB.edit(d=>{const w=d.me.wr[p.txt];if(w)passed(w);d.y=1})}}
+  else{g.er++;g.st=0;g.ws.push(p);snd('err');if(g.rv)g.rv.push(g.rv.shift());DB.edit(d=>{d.me.wr[p.txt]={a:p.a,b:p.b,op:p.op,ans:p.ans,u,x:0,at:Date.now()};d.y=1})}
   g.i++;const end=g.rv?!g.rv.length:g.tg&&g.i>=g.tg;if(end)g.end=spent();if(g.mode==='daily')keepDl();if(g.room)seat(end);
   $('gf').textContent=ok?'정답입니다':`정답은 ${p.ans}입니다`;$('ga').className=ok?'o':'x';set($('gp'),pet(g.look,ok?'ok':'err'));$('gp').className=ok?'hop':'';void $('gp').offsetWidth;
   /* 틀리면 정답을 볼 시간을 준다 */
-  g.hold=1;hud();setTimeout(()=>{if(G!==g||!g.on)return;end?finish():ask()},ok?170:1100)}
+  g.hold=1;hud();setTimeout(()=>{if(G!==g||!g.on)return;if(!ok&&g.calm){g.fix=end?2:1;g.hold=0;g.inp='';$('ga').className='';$('ga').textContent='';$('gf').textContent=`정답은 ${p.ans}입니다. 그대로 써 보세요`;return}end?finish():ask()},ok?170:1100)}
 /* 빨리 풀수록 더하는 점수. 맞힌 비율만큼만 주고, 반도 못 맞히면 없다 */
 const bonus=(g,s)=>{const r=g.ok/(g.tg||1);return g.tg&&!g.rv&&r>=.5?Math.round(Math.max(0,g.tg*5-s)*15*r):0};
 function finish(){
   const g=G;if(!g?.on)return;g.on=0;clearInterval(g.iv);const s=g.end??Math.min(spent(),g.lim||1e6),n=g.ok+g.er,full=g.rv?!g.rv.length:g.tg?g.i>=g.tg:true;close0();
   if(!n)return draw();if(full)g.sc+=bonus(g,s);
-  const l0=lv(),xp=Math.round((g.ok*10+g.bst*4+(full&&g.ok?25:0))*(g.m9>g.ok/2?1.5:1)),mode=full?g.mode:'';
+  const old=DB.mine().filter(x=>x.mode===g.mode&&x.info===g.info).map(x=>x.score),top=old.length?Math.max(...old):0,l0=lv(),xp=Math.round((g.ok*10+g.bst*4+(full&&g.ok?25:0))*(g.m9>g.ok/2?1.5:1)),mode=full?g.mode:'';
   DB.record({mode,score:g.sc,ok:g.ok,err:g.er,secs:s,best:g.bst,info:g.info,day:g.day,xp,m19:g.m9,stamp:full&&g.ok>0||g.ok>=5,daily:g.mode==='daily'});
   const l1=lv(),nw=HAT.filter(h=>h[2]>l0&&h[2]<=l1);if(g.room)return endRoom(l1>l0,l1);
-  const w=n?Math.round(g.ok/n*100):0;show(`<div class="rs">${pet(DB.look(DB.me),w>=80?'win':w>=50?'ok':'')}<h2 id="dh">${esc(g.name)}</h2><p>${mode?`<b style="font-size:38px;line-height:1.2">${n$(g.sc)}점</b>`:g.rv?'오답을 모두 맞혔습니다.':'연습을 마쳤습니다.'}</p><div class="t3"><div><b>${g.ok}/${n}</b>맞힘</div><div><b>${(s/n).toFixed(1)}초</b>한 문제</div><div><b>${g.bst}</b>연속 정답</div></div><p>경험치를 ${xp}만큼 얻었습니다.</p>${l1>l0?`<p class="new">레벨 ${ga(l1)} 되었습니다.${nw.length?`<br>새 꾸미개: ${nw.map(x=>x[1]).join(', ')}`:''}</p>`:''}</div>${nw.length?`<button class="btn" data-wear="${nw.at(-1)[0]}">바로 달아 보기</button>`:''}${last==='daily'?'<button class="btn go" data-seerank>가족 순위 보기</button>':last==='review'?'':`<button class="btn go" data-play="${last}">한 판 더</button>`}`);snd('win');if(w>=80||l1>l0)boom();draw()}
-function close0(){$('game').hidden=true;document.body.style.overflow=''}
-function quit(){const g=G;if(!g)return;if(g.mode==='daily')return show('<h2 id="dh">잠시 나갈까요?</h2><p>푼 데까지 남아 있어 오늘 안에 이어서 풀 수 있습니다. 다만 시간은 계속 갑니다.</p><button class="btn" data-qy>나가기</button>','계속 풀기');if(g.room)return show('<h2 id="dh">대결을 그만할까요?</h2><p>지금까지의 점수로 끝납니다.</p><button class="btn" data-qy>그만하기</button>','계속 풀기');if(!g.tg&&g.ok+g.er)return finish();leave()}
+  const w=n?Math.round(g.ok/n*100):0;show(`<div class="rs">${pet(DB.look(DB.me),w>=80?'win':w>=50?'ok':'')}<h2 id="dh">${esc(g.name)}</h2><p>${mode?`<b style="font-size:38px;line-height:1.2">${n$(g.sc)}점</b>`:g.rv&&full?'오답을 모두 맞혔습니다.':'연습을 마쳤습니다.'}</p><div class="t3"><div><b>${g.ok}/${n}</b>맞힘</div><div><b>${(s/n).toFixed(1)}초</b>한 문제</div><div><b>${g.bst}</b>연속 정답</div></div>${mode&&mode!=='daily'&&top?`<p>${g.sc>top?`지금까지의 최고 ${n$(top)}점을 넘었습니다.`:g.sc===top?'최고 점수와 같습니다.':`같은 방식의 최고 점수는 ${n$(top)}점입니다.`}</p>`:''}<p>경험치를 ${xp}만큼 얻었습니다.</p>${l1>l0?`<p class="new">레벨 ${ga(l1)} 되었습니다.${nw.length?`<br>새 꾸미개: ${nw.map(x=>x[1]).join(', ')}`:''}</p>`:''}</div>${g.ws.length?`<h3>틀린 문제 살펴보기</h3><div class="ws">${[...new Map(g.ws.map(p=>[p.txt,p])).values()].slice(0,8).map(p=>`<details><summary>${p.txt} = ${p.ans}<small>푸는 법</small></summary>${tip(p)}</details>`).join('')}</div>`:''}${nw.length?`<button class="btn" data-wear="${nw.at(-1)[0]}">바로 달아 보기</button>`:''}${last==='daily'?'<button class="btn go" data-seerank>가족 순위 보기</button>':last==='review'?'':`<button class="btn go" data-play="${last}">한 판 더</button>`}`);snd('win');if(w>=80||l1>l0)boom();draw()}
+function close0(){behind(false);$('game').hidden=true;document.body.style.overflow=''}
+function quit(){const g=G;if(!g)return;if(g.mode==='daily')return show('<h2 id="dh">잠시 나갈까요?</h2><p>푼 데까지 남아 있어 오늘 안에 이어서 풀 수 있습니다. 다만 시간은 계속 갑니다.</p><button class="btn" data-qy>나가기</button>','계속 풀기');if(g.room)return show('<h2 id="dh">대결을 그만할까요?</h2><p>지금까지의 점수로 끝납니다.</p><button class="btn" data-qy>그만하기</button>','계속 풀기');if(g.mode&&g.ok+g.er)return show('<h2 id="dh">여기서 그만할까요?</h2><p>끝까지 풀지 않으면 가족 순위에 오르지 않습니다. 시간은 계속 갑니다.</p><button class="btn" data-qy>그만하기</button>','계속 풀기');if(!g.tg&&g.ok+g.er)return finish();leave()}
+/* 휴대폰의 뒤로 가기가 문제를 풀다 앱을 꺼 버리지 않게 한다 */
+addEventListener('popstate',()=>{if(!G?.on)return;try{history.pushState({game:1},'')}catch(e){}if(!$('dlg').open)quit()});
 function leave(){const g=G;shut();if(!g)return;if(g.room&&g.on){g.end=spent();seat(true);return finish()}if(g.mode==='daily'||!(g.ok+g.er)){g.on=0;clearInterval(g.iv);close0();return draw()}finish()}
 
 /* ---------- 가족 대결: 방에 있는 동안 1초마다 서버를 본다 ---------- */
@@ -512,6 +538,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if('m9' in q)m9();
   else if(q.r){setOpt({r:q.r});m9();draw()}else if(q.dn){setOpt({dan:+q.dn});m9()}else if(q.s){setOpt({s:q.s});m9()}
   else if(q.lv){setOpt({lv:+q.lv});draw()}else if(q.op){setOpt({op:q.op});draw()}
+  else if(q.cf){setOpt({cf:+q.cf});draw()}else if(q.sd){setOpt({snd:+q.sd});snd('ok');draw()}
   else if(q.bm){bm=q.bm;draw()}else if(q.rm){rm=q.rm;draw()}else if(q.per){per=q.per;draw()}else if(q.cm){cm=q.cm;draw()}else if(q.mon){mon=q.mon;draw()}
   else if(q.dan)danD(+q.dan);
   else if(q.dango){setOpt({r:'single',dan:+q.dango,s:'15'});play('m19')}
@@ -531,9 +558,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if('out' in q){if(DB.unsent()&&q.out!=='1'){b.dataset.out='1';b.textContent='아직 저장되지 않은 기록이 사라집니다. 그래도 로그아웃';return}if(B)outRoom();shut();DB.out();tab='home';draw()}
   else if('re' in q){b.disabled=true;b.textContent='확인하는 중';await DB.retry();delete $('note').dataset.h;draw()}
   else if('x' in q)shut()});
-$('gk').innerHTML=[1,2,3,4,5,6,7,8,9,'C',0,'B'].map(k=>`<button data-k="${k}"${k==='C'?' class="fn">모두 지움':k==='B'?' class="fn">지움':'>'+k}</button>`).join('');
+function pad(){set($('gk'),[1,2,3,4,5,6,7,8,9,...(opt().cf?['B',0,'E']:['C',0,'B'])].map(k=>`<button data-k="${k}"${k==='C'?' class="fn">모두 지움':k==='B'?' class="fn">지움':k==='E'?' class="fn en">확인':'>'+k}</button>`).join(''))}
 $('gk').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();key(b.dataset.k)}});
-addEventListener('keydown',e=>{if(!G?.on||$('dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('B');else if(e.key==='Escape')key('C');else return;e.preventDefault()});
+addEventListener('keydown',e=>{if(!G?.on||$('dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('B');else if(e.key==='Enter'&&G.cf&&!e.target.closest?.('button'))key('E');else if(e.key==='Escape')key('C');else return;e.preventDefault()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&B)poll()});
 FAM.start({get:()=>DB.me,cb:()=>{if(DB.d)draw()}});DB.start(draw);draw();TODO.start(()=>{if(!G?.on)draw()});setInterval(()=>{if(!G?.on)draw()},60000);
 /* 대결 화면을 보고 있으면 새 방을 더 자주 찾는다 */
